@@ -279,7 +279,7 @@ footer{text-align:center;padding:1rem 1rem 2.5rem;font-size:1.05rem}
 <div class="quiz"><p id="q115">تدريب صغير: ما نقاط حرف طاء؟</p>
 <div role="group" aria-labelledby="q115"><button type="button" class="opt" data-correct="0" data-letter="طاء">٢-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="طاء">٢-٤</button><button type="button" class="opt" data-correct="1" data-letter="طاء">٢-٣-٤-٥-٦</button></div>
 <p class="feedback" aria-live="polite"></p></div></article></div></section></main>
-<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني.</p><p>تطوير أحمد سهلي</p><p>للتواصل واتساب: <a href="https://wa.me/966554407186">+966554407186</a></p></footer>
+<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني.</p><p>تطوير أحمد سهلي</p><p>للتواصل واتساب: <a href="https://wa.me/966554407186">+966554407186</a></p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdIQ_Jnx8QiphD8xvTOTNw4tGaKHPEUYI3uh0-L4YmeXICXsA/viewform" target="_blank" rel="noopener" aria-label="إرسال بلاغ أو اقتراح، يفتح نموذجًا في نافذة جديدة">بلاغ أو اقتراح</a></p></footer>
 <script>
 let stars=0; const solved=new Set();
 function tone(ok){try{const C=new (window.AudioContext||window.webkitAudioContext)();const o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.36);}catch(e){}}
@@ -292,4 +292,6 @@ document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
  if(ok){fb.textContent='🎉 أحسنت! إجابة صحيحة.'; if(!solved.has(b.dataset.letter)){solved.add(b.dataset.letter);stars++;document.getElementById('score').textContent='نجومي: '+stars.toLocaleString('ar-EG')+' ⭐';}}
  else fb.textContent='حاول مرة أخرى، أنت قريب!';
 }));
+</script><script>
+(function(){try{if(["ahmadsa77.github.io","itlalat.com","www.itlalat.com"].indexOf(location.hostname)>-1){fetch("https://braille-letters-counter.ahmad-sahly7007.workers.dev/hit",{method:"POST",keepalive:true}).catch(function(){});}}catch(e){}})();
 </script></body></html>
