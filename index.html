@@ -26,6 +26,12 @@ button[aria-pressed="true"]{background:#1d4ed8;color:#fff}
 input,select{font:inherit;padding:.5rem;border:2px solid #475569;border-radius:.6rem;background:#fff;color:#172554}
 label{font-weight:700}.feedback{min-height:1.8em;font-weight:700}.score{display:inline-block;background:#fff;border:3px dashed #b45309;border-radius:999px;padding:.3rem 1.2rem;font-weight:800}
 footer{text-align:center;padding:1rem 1rem 2.5rem}.hidden{display:none}
+.grid .card:nth-child(4n+1){border-color:#f59e0b;background:#fffbeb}.grid .card:nth-child(4n+2){border-color:#ec4899;background:#fdf2f8}.grid .card:nth-child(4n+3){border-color:#22c55e;background:#f0fdf4}.grid .card:nth-child(4n){border-color:#8b5cf6;background:#f5f3ff}
+nav a.btn:nth-child(odd){border-color:#db2777}nav a.btn:nth-child(even){border-color:#059669}
+header{background:linear-gradient(135deg,#dbeafe,#fce7f3 55%,#fef3c7)}
+h2{border-bottom:4px dotted #f59e0b;padding-bottom:.2em}
+button[aria-pressed="true"]{background:#7c3aed}
+.labdot[aria-pressed="true"]{background:#db2777;transform:scale(1.08)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -37,11 +43,12 @@ footer{text-align:center;padding:1rem 1rem 2.5rem}.hidden{display:none}
 <div class="panel" aria-labelledby="soundh"><h2 id="soundh">الصوت</h2>
 <button type="button" id="stopSound">إيقاف الصوت</button>
 <button type="button" id="replaySound">إعادة آخر صوت</button>
+<label><input type="checkbox" id="fx" checked> المؤثرات الصوتية المرحة</label>
 <label for="rate">سرعة الصوت</label>
 <select id="rate"><option value="0.7">بطيئة</option><option value="0.85" selected>متوسطة</option><option value="1.1">سريعة</option></select>
 <p>الصوت بصوت عربي من جهازك إن توفر؛ وكل معلومة منطوقة مكتوبة أيضًا على الشاشة.</p></div>
 <nav aria-label="أقسام المنصة">
-<a class="btn" href="#start">ابدأ التعلم</a><a class="btn" href="#families">العائلات البنائية</a><a class="btn" href="#lab">مختبر برايل</a><a class="btn" href="#training">التدريبات والألعاب</a><a class="btn" href="#progress">تقدمي وإنجازاتي</a><a class="btn" href="#family">دليل الأسرة</a><a class="btn" href="#guide">دليل برايل</a>
+<a class="btn" href="#start">ابدأ التعلم</a><a class="btn" href="#families">العائلات البنائية</a><a class="btn" href="#lab">مختبر برايل</a><a class="btn" href="#training">التدريبات والألعاب</a><a class="btn" href="#progress">تقدمي وإنجازاتي</a><a class="btn" href="#familyMode">وضع تعلم للأسرة</a><a class="btn" href="#family">دليل الأسرة</a><a class="btn" href="#guide">دليل برايل</a>
 </nav></header>
 <main id="main">
 <section id="start" aria-labelledby="starth"><h2 id="starth">ابدأ التعلم</h2>
@@ -270,6 +277,16 @@ footer{text-align:center;padding:1rem 1rem 2.5rem}.hidden{display:none}
 <button type="button" id="exportBtn">تصدير تقرير التقدم</button>
 <p>النجوم لإتمام الدروس والإجابات الصحيحة، وشارات إتقان لكل عائلة تُتقن حروفها كلها.</p></div></section>
 
+<section id="familyMode" aria-labelledby="familyModeh"><h2 id="familyModeh">وضع تعلم للأسرة</h2>
+<div class="panel"><p>تعلّما معًا: يقرأ الكبير الخطوة، ويبني الطفل الحرف باختيار نقاطه في الخلية، ثم تتحققان معًا وتحتفلان.</p>
+<p id="famStep" aria-live="polite">اضغطا «ابدأ جلسة عائلية» للبدء.</p>
+<div id="famCell"></div>
+<button type="button" id="famStart">ابدأ جلسة عائلية</button>
+<button type="button" id="famCheck">تحققنا معًا</button>
+<button type="button" id="famNext">الحرف التالي</button>
+<p class="feedback" id="famFb" aria-live="polite"></p>
+<h3>نصائح للجلسة</h3><ul><li>دع الطفل يلمس خلية حقيقية أو أغطية قوارير بجانب الشاشة.</li><li>امدح المحاولة قبل النتيجة، واشرح الفرق في النقاط بهدوء عند الخطأ.</li><li>جلسة قصيرة ممتعة خير من جلسة طويلة مرهقة.</li></ul></div></section>
+
 <section id="family" aria-labelledby="familyh"><h2 id="familyh">دليل الأسرة</h2>
 <div class="panel">
 <h3>ما برايل؟</h3><p>طريقة قراءة وكتابة باللمس: كل حرف تركيبة من ست نقاط بارزة في خلية واحدة، عمودان في كل منهما ثلاث نقاط.</p>
@@ -296,13 +313,25 @@ footer{text-align:center;padding:1rem 1rem 2.5rem}.hidden{display:none}
 <p>تطوير أحمد سهلي. للتواصل واتساب: <a href="https://wa.me/966554407186">+966554407186</a></p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdIQ_Jnx8QiphD8xvTOTNw4tGaKHPEUYI3uh0-L4YmeXICXsA/viewform" target="_blank" rel="noopener" aria-label="إرسال بلاغ عن خطأ علمي أو تقني أو اقتراح، يفتح نموذجًا في نافذة جديدة">بلاغ أو اقتراح</a></p></div></section>
 </main>
-<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني. الإصدار ٢٫٢</p></footer>
+<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني. الإصدار ٢٫٣</p></footer>
 <script>
 const DATA={"families": [{"name": "عائلة النقطة الأولى", "desc": "نبدأ بنقطة واحدة، ثم تزيد النقاط خطوة خطوة."}, {"name": "عائلة الباء ١-٢", "desc": "أساسها النقطتان ١ و٢؛ الفاء والهاء والغين تزيد كلٌّ منها نقطة واحدة من العمود الثاني، أما الضاد فتزيد نقطتين: ٤ و٦."}, {"name": "عائلة الكاف ١-٣", "desc": "أساسها النقطتان ١ و٣؛ الميم تزيد نقطة واحدة، والنون والخاء والزاي تزيد كلٌّ منها نقطتين عن الكاف."}, {"name": "عائلة اللام ١-٢-٣", "desc": "أساسها النقاط ١ و٢ و٣؛ الراء تزيد نقطة واحدة، والقاف والعين والصاد تزيد كلٌّ منها نقطتين عن اللام، والظاء تزيد ثلاث نقاط فتكتمل الخلية."}, {"name": "عائلة النقطة الأولى والعمود الثاني", "desc": "تبدأ كلها بالنقطة ١، وبقية نقاطها في العمود الثاني. الثاء هي الحاء مع إضافة النقطة ٤، والدال والشين فرعان من الأساس نفسه."}, {"name": "عائلة الياء ٢-٤", "desc": "أساسها النقطتان ٢ و٤؛ الجيم تزيد نقطة واحدة، والواو تزيد نقطتين عن الياء."}, {"name": "عائلة السين ٢-٣-٤", "desc": "أساسها النقاط ٢ و٣ و٤؛ التاء والذال تزيد كلٌّ منها نقطة واحدة، والطاء تزيد نقطتين عن السين."}], "letters": [{"name": "ألف", "ch": "ا", "dots": [1], "word": "أسد", "fam": 0, "braille": "⠁"}, {"name": "باء", "ch": "ب", "dots": [1, 2], "word": "باب", "fam": 0, "braille": "⠃"}, {"name": "فاء", "ch": "ف", "dots": [1, 2, 4], "word": "فراشة", "fam": 1, "braille": "⠋"}, {"name": "هاء", "ch": "ه", "dots": [1, 2, 5], "word": "هلال", "fam": 1, "braille": "⠓"}, {"name": "غين", "ch": "غ", "dots": [1, 2, 6], "word": "غيمة", "fam": 1, "braille": "⠣"}, {"name": "ضاد", "ch": "ض", "dots": [1, 2, 4, 6], "word": "ضفدع", "fam": 1, "braille": "⠫"}, {"name": "كاف", "ch": "ك", "dots": [1, 3], "word": "كتاب", "fam": 2, "braille": "⠅"}, {"name": "ميم", "ch": "م", "dots": [1, 3, 4], "word": "مدرسة", "fam": 2, "braille": "⠍"}, {"name": "نون", "ch": "ن", "dots": [1, 3, 4, 5], "word": "نمر", "fam": 2, "braille": "⠝"}, {"name": "خاء", "ch": "خ", "dots": [1, 3, 4, 6], "word": "خبز", "fam": 2, "braille": "⠭"}, {"name": "زاي", "ch": "ز", "dots": [1, 3, 5, 6], "word": "زرافة", "fam": 2, "braille": "⠵"}, {"name": "لام", "ch": "ل", "dots": [1, 2, 3], "word": "ليمون", "fam": 3, "braille": "⠇"}, {"name": "راء", "ch": "ر", "dots": [1, 2, 3, 5], "word": "رمان", "fam": 3, "braille": "⠗"}, {"name": "قاف", "ch": "ق", "dots": [1, 2, 3, 4, 5], "word": "قمر", "fam": 3, "braille": "⠟"}, {"name": "عين", "ch": "ع", "dots": [1, 2, 3, 5, 6], "word": "عنب", "fam": 3, "braille": "⠷"}, {"name": "صاد", "ch": "ص", "dots": [1, 2, 3, 4, 6], "word": "صقر", "fam": 3, "braille": "⠯"}, {"name": "ظاء", "ch": "ظ", "dots": [1, 2, 3, 4, 5, 6], "word": "ظبي", "fam": 3, "braille": "⠿"}, {"name": "حاء", "ch": "ح", "dots": [1, 5, 6], "word": "حصان", "fam": 4, "braille": "⠱"}, {"name": "دال", "ch": "د", "dots": [1, 4, 5], "word": "دجاجة", "fam": 4, "braille": "⠙"}, {"name": "شين", "ch": "ش", "dots": [1, 4, 6], "word": "شمس", "fam": 4, "braille": "⠩"}, {"name": "ثاء", "ch": "ث", "dots": [1, 4, 5, 6], "word": "ثعلب", "fam": 4, "braille": "⠹"}, {"name": "ياء", "ch": "ي", "dots": [2, 4], "word": "يد", "fam": 5, "braille": "⠊"}, {"name": "جيم", "ch": "ج", "dots": [2, 4, 5], "word": "جمل", "fam": 5, "braille": "⠚"}, {"name": "واو", "ch": "و", "dots": [2, 4, 5, 6], "word": "وردة", "fam": 5, "braille": "⠺"}, {"name": "سين", "ch": "س", "dots": [2, 3, 4], "word": "سمكة", "fam": 6, "braille": "⠎"}, {"name": "تاء", "ch": "ت", "dots": [2, 3, 4, 5], "word": "تفاح", "fam": 6, "braille": "⠞"}, {"name": "ذال", "ch": "ذ", "dots": [2, 3, 4, 6], "word": "ذئب", "fam": 6, "braille": "⠮"}, {"name": "طاء", "ch": "ط", "dots": [2, 3, 4, 5, 6], "word": "طائرة", "fam": 6, "braille": "⠾"}]};
 const AR="٠١٢٣٤٥٦٧٨٩",ar=n=>String(n).split("").map(c=>AR[+c]||c).join(""),dots=d=>d.map(ar).join("-");
 const POS={1:"أعلى العمود الأول",2:"وسط العمود الأول",3:"أسفل العمود الأول",4:"أعلى العمود الثاني",5:"وسط العمود الثاني",6:"أسفل العمود الثاني"};
 let lastSay="";
 function say(t){lastSay=t;if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=parseFloat(document.getElementById("rate").value);const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ar"));if(v)u.voice=v;speechSynthesis.speak(u);}
+let actx=null;const fxOn=()=>document.getElementById("fx").checked;
+try{document.getElementById("fx").checked=localStorage.getItem("braille-fx")!=="off"}catch(e){}
+document.getElementById("fx").onchange=e=>{try{localStorage.setItem("braille-fx",e.target.checked?"on":"off")}catch(err){}if(e.target.checked)playFx("correct")};
+function tone(f,t0,dur,type){const o=actx.createOscillator(),g=actx.createGain();o.type=type||"sine";o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,actx.currentTime+t0);g.gain.exponentialRampToValueAtTime(.18,actx.currentTime+t0+.02);
+ g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t0+dur);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+dur+.05);}
+function playFx(kind){if(!fxOn())return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+ if(kind==="correct")[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,"triangle"));
+ else if(kind==="wrong"){tone(330,0,.25,"sine");tone(262,.16,.35,"sine");}
+ else if(kind==="pop")tone(880,0,.12,"triangle");
+ else if(kind==="star")[784,988,1175,1568].forEach((f,i)=>tone(f,i*.11,.45,"triangle"));
+ }catch(e){}}
 document.getElementById("stopSound").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();};
 document.getElementById("replaySound").onclick=()=>{if(lastSay)say(lastSay);};
 document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
@@ -322,7 +351,7 @@ function renderProgress(){const p=prof();document.getElementById("score").textCo
  document.querySelector("#progressOut strong").textContent=p.name;}
 document.getElementById("exportBtn").onclick=()=>{const p=prof();const t="تقرير تقدم "+p.name+"\nالنجوم: "+p.stars+"\nالحروف المتقنة: "+p.mastered.join("، ")+"\nتحتاج مراجعة: "+p.review.join("، ")+"\nالصحيحة: "+p.correct+" من "+p.attempts+"\nالشارات: "+badges(p).join("، ")+"\nآخر نشاط: "+p.last;
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="تقرير-تقدم-برايل.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
-function record(letter,ok,lesson){const p=prof();p.attempts++;p.last=new Date().toLocaleDateString("ar-SA");
+function record(letter,ok,lesson){playFx(lesson?"star":ok?"correct":"wrong");const p=prof();p.attempts++;p.last=new Date().toLocaleDateString("ar-SA");
  if(ok){p.correct++;if(!p.mastered.includes(letter)){p.mastered.push(letter);p.stars++;}p.review=p.review.filter(x=>x!==letter);}
  else if(!p.review.includes(letter))p.review.push(letter);
  if(lesson&&!p.lessons.includes(letter)){p.lessons.push(letter);p.stars++;}
@@ -333,7 +362,7 @@ function makeCell(box,set,label,onChange){const cell=document.createElement("div
  [1,4,2,5,3,6].forEach(n=>{const b=document.createElement("button");b.type="button";b.className="labdot";b.dataset.n=n;
   b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، مطفأة");b.textContent=ar(n);
   b.onclick=()=>{set.has(n)?set.delete(n):set.add(n);const on=set.has(n);b.setAttribute("aria-pressed",on);
-   b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، "+(on?"مشغّلة":"مطفأة"));say("النقطة "+ar(n)+" "+(on?"مشغّلة":"مطفأة"));if(onChange)onChange();};
+   b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، "+(on?"مشغّلة":"مطفأة"));playFx("pop");say("النقطة "+ar(n)+" "+(on?"مشغّلة":"مطفأة"));if(onChange)onChange();};
   cell.appendChild(b);});
  box.appendChild(cell);return cell;}
 function clearCell(cell,set){set.clear();cell.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","النقطة "+ar(b.dataset.n)+"، "+POS[b.dataset.n]+"، مطفأة")});}
@@ -355,7 +384,7 @@ const lab=new Set();const labCell=document.getElementById("labCell");
 [1,4,2,5,3,6].forEach(n=>{const b=document.createElement("button");b.type="button";b.className="labdot";b.dataset.n=n;
  b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، مطفأة");b.textContent=ar(n);
  b.onclick=()=>{lab.has(n)?lab.delete(n):lab.add(n);const on=lab.has(n);b.setAttribute("aria-pressed",on);
-  b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، "+(on?"مشغّلة":"مطفأة"));labUpdate();say("النقطة "+ar(n)+" "+(on?"مشغّلة":"مطفأة"));};
+  b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، "+(on?"مشغّلة":"مطفأة"));labUpdate();playFx("pop");say("النقطة "+ar(n)+" "+(on?"مشغّلة":"مطفأة"));};
  labCell.appendChild(b);});
 function labLetter(){const d=[...lab].sort((a,b)=>a-b);return DATA.letters.find(l=>l.dots.join()===d.join())}
 function labUpdate(){const d=[...lab].sort((a,b)=>a-b);const L=labLetter();
@@ -417,6 +446,19 @@ function newQuestion(){const mode=document.getElementById("mode").value;const L=
  else{writeQuestion(L);}
  document.getElementById("hint").onclick=()=>{say("تلميح: كلمة تبدأ بالحرف: "+cur.word+"، وعائلته: "+DATA.families[cur.fam].name);fb.textContent="تلميح: كلمة تبدأ به: "+cur.word+".";};}
 document.getElementById("newQ").onclick=newQuestion;
+/* family learning mode */
+const famSet=new Set();const famCellEl=makeCell(document.getElementById("famCell"),famSet,"خلية بناء الحرف في وضع تعلم للأسرة");
+let famLetter=null;
+function famShow(){clearCell(famCellEl,famSet);
+ document.getElementById("famStep").textContent="الخطوة: حرف "+famLetter.name+"، كلمة تبدأ به: "+famLetter.word+". يا بطل، ابنِ الحرف باختيار نقاطه في الخلية، ويا كبير، شجّعه دون أن تعطيه الإجابة.";
+ document.getElementById("famFb").textContent="";}
+document.getElementById("famStart").onclick=()=>{famLetter=rnd(DATA.letters);famShow();say(document.getElementById("famStep").textContent);};
+document.getElementById("famNext").onclick=()=>{famLetter=rnd(DATA.letters);famShow();say(document.getElementById("famStep").textContent);};
+document.getElementById("famCheck").onclick=()=>{const fb=document.getElementById("famFb");
+ if(!famLetter){fb.textContent="ابدأا الجلسة أولًا.";return;}
+ const ok=setLetter(famSet)===famLetter;record(famLetter.name,ok);
+ fb.textContent=ok?("رائع! بنيتما حرف "+famLetter.name+" بنقاطه "+dots(famLetter.dots)+" معًا. احتفلا ثم انتقلا للحرف التالي."):("محاولة جميلة! "+diffDots(famSet,famLetter)+". نقاط "+famLetter.name+" هي "+dots(famLetter.dots)+". عدّلا النقاط معًا وحاولا مرة أخرى.");
+ say(fb.textContent);};
 /* guide table */
 document.getElementById("guideTable").innerHTML="<ul>"+DATA.letters.map(l=>"<li>حرف "+l.name+" ("+l.ch+") "+l.braille+" — النقاط "+dots(l.dots)+" — "+DATA.families[l.fam].name+"</li>").join("")+"</ul>";
 renderProfiles();renderProgress();labUpdate();wordUpdate();
