@@ -33,6 +33,15 @@ h2{border-bottom:4px dotted #f59e0b;padding-bottom:.2em}
 button[aria-pressed="true"]{background:#7c3aed}
 .labdot[aria-pressed="true"]{background:#db2777;transform:scale(1.08)}
 nav button[aria-current="page"]{background:#1d4ed8;color:#fff}
+button{transition:transform .15s ease,background .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.94)}
+button:hover{box-shadow:0 4px 14px #0003}
+@keyframes sectionIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+section.section-in{animation:sectionIn .45s ease}
+@keyframes dotPop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1.08)}}
+.labdot[aria-pressed="true"]{animation:dotPop .3s ease}
+@keyframes starFly{0%{opacity:1;transform:translateY(0) scale(1) rotate(0)}100%{opacity:0;transform:translateY(-90px) scale(1.6) rotate(40deg)}}
+.star-burst{position:fixed;bottom:18%;font-size:2rem;pointer-events:none;animation:starFly 1.1s ease forwards;z-index:50}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -314,7 +323,7 @@ nav button[aria-current="page"]{background:#1d4ed8;color:#fff}
 <p>تطوير أحمد سهلي. للتواصل واتساب: <a href="https://wa.me/966554407186">+966554407186</a></p>
 <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdIQ_Jnx8QiphD8xvTOTNw4tGaKHPEUYI3uh0-L4YmeXICXsA/viewform" target="_blank" rel="noopener" aria-label="إرسال بلاغ عن خطأ علمي أو تقني أو اقتراح، يفتح نموذجًا في نافذة جديدة">بلاغ أو اقتراح</a></p></div></section>
 </main>
-<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني. الإصدار ٢٫٤</p></footer>
+<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني. الإصدار ٢٫٥</p></footer>
 <script>
 const DATA={"families": [{"name": "عائلة النقطة الأولى", "desc": "نبدأ بنقطة واحدة، ثم تزيد النقاط خطوة خطوة."}, {"name": "عائلة الباء ١-٢", "desc": "أساسها النقطتان ١ و٢؛ الفاء والهاء والغين تزيد كلٌّ منها نقطة واحدة من العمود الثاني، أما الضاد فتزيد نقطتين: ٤ و٦."}, {"name": "عائلة الكاف ١-٣", "desc": "أساسها النقطتان ١ و٣؛ الميم تزيد نقطة واحدة، والنون والخاء والزاي تزيد كلٌّ منها نقطتين عن الكاف."}, {"name": "عائلة اللام ١-٢-٣", "desc": "أساسها النقاط ١ و٢ و٣؛ الراء تزيد نقطة واحدة، والقاف والعين والصاد تزيد كلٌّ منها نقطتين عن اللام، والظاء تزيد ثلاث نقاط فتكتمل الخلية."}, {"name": "عائلة النقطة الأولى والعمود الثاني", "desc": "تبدأ كلها بالنقطة ١، وبقية نقاطها في العمود الثاني. الثاء هي الحاء مع إضافة النقطة ٤، والدال والشين فرعان من الأساس نفسه."}, {"name": "عائلة الياء ٢-٤", "desc": "أساسها النقطتان ٢ و٤؛ الجيم تزيد نقطة واحدة، والواو تزيد نقطتين عن الياء."}, {"name": "عائلة السين ٢-٣-٤", "desc": "أساسها النقاط ٢ و٣ و٤؛ التاء والذال تزيد كلٌّ منها نقطة واحدة، والطاء تزيد نقطتين عن السين."}], "letters": [{"name": "ألف", "ch": "ا", "dots": [1], "word": "أسد", "fam": 0, "braille": "⠁"}, {"name": "باء", "ch": "ب", "dots": [1, 2], "word": "باب", "fam": 0, "braille": "⠃"}, {"name": "فاء", "ch": "ف", "dots": [1, 2, 4], "word": "فراشة", "fam": 1, "braille": "⠋"}, {"name": "هاء", "ch": "ه", "dots": [1, 2, 5], "word": "هلال", "fam": 1, "braille": "⠓"}, {"name": "غين", "ch": "غ", "dots": [1, 2, 6], "word": "غيمة", "fam": 1, "braille": "⠣"}, {"name": "ضاد", "ch": "ض", "dots": [1, 2, 4, 6], "word": "ضفدع", "fam": 1, "braille": "⠫"}, {"name": "كاف", "ch": "ك", "dots": [1, 3], "word": "كتاب", "fam": 2, "braille": "⠅"}, {"name": "ميم", "ch": "م", "dots": [1, 3, 4], "word": "مدرسة", "fam": 2, "braille": "⠍"}, {"name": "نون", "ch": "ن", "dots": [1, 3, 4, 5], "word": "نمر", "fam": 2, "braille": "⠝"}, {"name": "خاء", "ch": "خ", "dots": [1, 3, 4, 6], "word": "خبز", "fam": 2, "braille": "⠭"}, {"name": "زاي", "ch": "ز", "dots": [1, 3, 5, 6], "word": "زرافة", "fam": 2, "braille": "⠵"}, {"name": "لام", "ch": "ل", "dots": [1, 2, 3], "word": "ليمون", "fam": 3, "braille": "⠇"}, {"name": "راء", "ch": "ر", "dots": [1, 2, 3, 5], "word": "رمان", "fam": 3, "braille": "⠗"}, {"name": "قاف", "ch": "ق", "dots": [1, 2, 3, 4, 5], "word": "قمر", "fam": 3, "braille": "⠟"}, {"name": "عين", "ch": "ع", "dots": [1, 2, 3, 5, 6], "word": "عنب", "fam": 3, "braille": "⠷"}, {"name": "صاد", "ch": "ص", "dots": [1, 2, 3, 4, 6], "word": "صقر", "fam": 3, "braille": "⠯"}, {"name": "ظاء", "ch": "ظ", "dots": [1, 2, 3, 4, 5, 6], "word": "ظبي", "fam": 3, "braille": "⠿"}, {"name": "حاء", "ch": "ح", "dots": [1, 5, 6], "word": "حصان", "fam": 4, "braille": "⠱"}, {"name": "دال", "ch": "د", "dots": [1, 4, 5], "word": "دجاجة", "fam": 4, "braille": "⠙"}, {"name": "شين", "ch": "ش", "dots": [1, 4, 6], "word": "شمس", "fam": 4, "braille": "⠩"}, {"name": "ثاء", "ch": "ث", "dots": [1, 4, 5, 6], "word": "ثعلب", "fam": 4, "braille": "⠹"}, {"name": "ياء", "ch": "ي", "dots": [2, 4], "word": "يد", "fam": 5, "braille": "⠊"}, {"name": "جيم", "ch": "ج", "dots": [2, 4, 5], "word": "جمل", "fam": 5, "braille": "⠚"}, {"name": "واو", "ch": "و", "dots": [2, 4, 5, 6], "word": "وردة", "fam": 5, "braille": "⠺"}, {"name": "سين", "ch": "س", "dots": [2, 3, 4], "word": "سمكة", "fam": 6, "braille": "⠎"}, {"name": "تاء", "ch": "ت", "dots": [2, 3, 4, 5], "word": "تفاح", "fam": 6, "braille": "⠞"}, {"name": "ذال", "ch": "ذ", "dots": [2, 3, 4, 6], "word": "ذئب", "fam": 6, "braille": "⠮"}, {"name": "طاء", "ch": "ط", "dots": [2, 3, 4, 5, 6], "word": "طائرة", "fam": 6, "braille": "⠾"}]};
 const AR="٠١٢٣٤٥٦٧٨٩",ar=n=>String(n).split("").map(c=>AR[+c]||c).join(""),dots=d=>d.map(ar).join("-");
@@ -327,7 +336,10 @@ document.getElementById("fx").onchange=e=>{try{localStorage.setItem("braille-fx"
 function tone(f,t0,dur,type){const o=actx.createOscillator(),g=actx.createGain();o.type=type||"sine";o.frequency.value=f;
  g.gain.setValueAtTime(.0001,actx.currentTime+t0);g.gain.exponentialRampToValueAtTime(.18,actx.currentTime+t0+.02);
  g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t0+dur);o.connect(g).connect(actx.destination);o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+dur+.05);}
-function playFx(kind){if(!fxOn())return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+function starBurst(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ for(let i=0;i<7;i++){const st=document.createElement("span");st.className="star-burst";st.setAttribute("aria-hidden","true");st.textContent="⭐";
+  st.style.left=(12+i*12)+"%";st.style.animationDelay=(i*0.07)+"s";document.body.appendChild(st);setTimeout(()=>st.remove(),1600);}}
+function playFx(kind){if(kind==="correct"||kind==="star")starBurst();if(!fxOn())return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
  if(kind==="correct")[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,"triangle"));
  else if(kind==="wrong"){tone(330,0,.25,"sine");tone(262,.16,.35,"sine");}
  else if(kind==="pop")tone(880,0,.12,"triangle");
@@ -471,6 +483,7 @@ function showSection(id,focus){if(!SECTIONS.includes(id))id="start";
  SECTIONS.forEach(x=>{document.getElementById(x).hidden=x!==id;});
  document.querySelectorAll("nav [data-goto]").forEach(b=>{if(b.dataset.goto===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+ const secEl=document.getElementById(id);secEl.classList.remove("section-in");void secEl.offsetWidth;secEl.classList.add("section-in");
  window.scrollTo(0,0);
  if(focus){const h=document.querySelector("#"+id+" h2");if(h){h.tabIndex=-1;h.focus();}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(b)showSection(b.dataset.goto,true);});
