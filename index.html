@@ -1,297 +1,396 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تعليم حروف برايل بالعائلات البنائية</title>
+<title>حروف برايل بالعائلات البنائية — تعليم برايل للأطفال وأسرهم</title>
+<meta name="description" content="منصة عربية تفاعلية لتعليم الحروف العربية بطريقة برايل بالعائلات البنائية للأطفال المكفوفين وأسرهم، متوافقة مع قارئ الشاشة.">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#fff7d6,#e0f2fe 45%,#f3e8ff);color:#172554;line-height:1.8}
-header{text-align:center;padding:2rem 1rem 1rem} h1{font-size:clamp(1.8rem,6vw,3rem);margin:.2em;color:#1e3a8a}
-.sub{font-size:1.15rem;max-width:46rem;margin:auto} .score{display:inline-block;background:#fff;border:3px dashed #f59e0b;border-radius:999px;padding:.3rem 1.2rem;font-weight:700;font-size:1.1rem}
-main{max-width:72rem;margin:auto;padding:0 1rem 3rem} section{margin-top:2.2rem} h2{font-size:1.7rem;color:#7c2d12;background:#ffffffb8;border-radius:1rem;padding:.4rem 1rem}
-.famdesc{font-size:1.1rem;padding:0 .5rem} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem}
-.card{border-radius:1.6rem;padding:1.2rem;text-align:center;border:3px solid #ffffff;box-shadow:0 8px 22px #0002}
-.card h3{font-size:1.5rem;margin:.1em;color:var(--fg)} .big{font-size:3.2rem;vertical-align:middle}
-.braille{font-size:4.5rem;line-height:1.1;margin:.1em;color:var(--fg)}
-.cell{display:grid;grid-template-columns:repeat(2,3.2rem);gap:.55rem;justify-content:center;margin:.6rem auto}
-.dot{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;font-weight:800}
-.dot.on{background:var(--c);color:#fff;box-shadow:inset -4px -6px 0 #0003,0 4px 8px #0003}
-.dot.off{background:#ffffff90;border:3px dashed #64748b;color:#475569}
-.dots,.word{font-size:1.2rem;margin:.3em} button{font:inherit;cursor:pointer;border-radius:999px;border:3px solid var(--fg,#1d4ed8);padding:.45rem 1.1rem;font-weight:700;background:#fff;color:#172554}
-button:hover{transform:scale(1.04)} button:focus-visible{outline:4px solid #f59e0b;outline-offset:3px}
-.listen{background:var(--fg);color:#fff} .quiz{background:#ffffffc9;border-radius:1.1rem;padding:.7rem;margin-top:1rem}
-.quiz p{margin:.2em;font-weight:700} .opt{margin:.25rem;min-width:5.2rem} .feedback{min-height:1.8em}
-footer{text-align:center;padding:1rem 1rem 2.5rem;font-size:1.05rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important} button:hover{transform:none}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#fff8e1;color:#172554;line-height:1.8;font-size:1.05rem}
+.skip{position:absolute;right:-9999px}.skip:focus{right:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+header{text-align:center;padding:1.6rem 1rem .6rem;background:linear-gradient(180deg,#dbeafe,#fff8e1)}
+h1{font-size:clamp(1.8rem,6vw,3rem);margin:.2em;color:#1e3a8a}h2{color:#7c2d12;font-size:1.6rem}h3{color:#1e3a8a}
+main{max-width:72rem;margin:auto;padding:0 1rem 3rem}section{margin-top:2rem}
+nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;padding:.8rem}
+button,a.btn{font:inherit;cursor:pointer;border-radius:999px;border:3px solid #1d4ed8;padding:.55rem 1.2rem;font-weight:700;background:#fff;color:#172554;text-decoration:none;display:inline-block;min-height:3rem}
+button:hover,a.btn:hover{background:#dbeafe}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #b45309;outline-offset:3px}
+button[aria-pressed="true"]{background:#1d4ed8;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem}
+.card,.panel{background:#fff;border:3px solid #93c5fd;border-radius:1.4rem;padding:1.1rem;text-align:center;box-shadow:0 6px 18px #0002}
+.panel{text-align:right}.braille{font-size:4.2rem;line-height:1.1;margin:.1em;color:#1e3a8a}
+.cell{display:grid;grid-template-columns:repeat(2,3.4rem);gap:.55rem;justify-content:center;margin:.6rem auto}
+.dot{width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.dot.on{background:#1d4ed8;color:#fff}.dot.off{background:#f1f5f9;border:3px dashed #475569;color:#334155}
+.labdot{min-width:5.5rem;min-height:5.5rem;border-radius:50%;font-size:1.3rem}
+input,select{font:inherit;padding:.5rem;border:2px solid #475569;border-radius:.6rem;background:#fff;color:#172554}
+label{font-weight:700}.feedback{min-height:1.8em;font-weight:700}.score{display:inline-block;background:#fff;border:3px dashed #b45309;border-radius:999px;padding:.3rem 1.2rem;font-weight:800}
+footer{text-align:center;padding:1rem 1rem 2.5rem}.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><p aria-hidden="true" style="font-size:2.4rem;margin:0">⠁ ⠃ ⠅ ⠇ ⠍ ⠝</p>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header><p aria-hidden="true" style="font-size:2.2rem;margin:0">⠁ ⠃ ⠅ ⠇ ⠍ ⠝</p>
 <h1>حروف برايل بالعائلات البنائية</h1>
-<p class="sub">هيّا نتعلّم الحروف عائلةً عائلة! كل عائلة تبدأ بنقاط أساسية، ثم تزيد نقطة فتولد حروف جديدة. اضغط زر السماع لتنطق الحرف ونقاطه، ثم جرّب التدريب الصغير واجمع النجوم.</p>
-<p class="score" id="score" aria-live="polite">نجومي: ٠ ⭐</p></header>
-<main><section aria-labelledby="fam0"><h2 id="fam0">عائلة النقطة الأولى</h2><p class="famdesc">نبدأ بنقطة واحدة، ثم تزيد النقاط خطوة خطوة.</p><div class="grid"><article class="card" style="background:#ffe3e3;--fg:#b42318">
-<h3><span class="big" aria-hidden="true">ا</span> حرف ألف</h3>
-<p class="braille" role="img" aria-label="شكل حرف ألف بطريقة برايل">⠁</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#b42318"><span>١</span></span><span class="dot off" style="--c:#b42318"><span>٤</span></span><span class="dot off" style="--c:#b42318"><span>٢</span></span><span class="dot off" style="--c:#b42318"><span>٥</span></span><span class="dot off" style="--c:#b42318"><span>٣</span></span><span class="dot off" style="--c:#b42318"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١</strong></p>
-<p class="word">كلمة تبدأ به: <strong>أسد</strong></p>
-<button type="button" class="listen" data-say="حرف ألف. نقاطه: واحد. كلمة تبدأ به: أسد.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q1">تدريب صغير: ما نقاط حرف ألف؟</p>
-<div role="group" aria-labelledby="q1"><button type="button" class="opt" data-correct="0" data-letter="ألف">١-٢</button><button type="button" class="opt" data-correct="0" data-letter="ألف">١-٣-٤</button><button type="button" class="opt" data-correct="1" data-letter="ألف">١</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#fff0c2;--fg:#8a5a00">
-<h3><span class="big" aria-hidden="true">ب</span> حرف باء</h3>
-<p class="braille" role="img" aria-label="شكل حرف باء بطريقة برايل">⠃</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#8a5a00"><span>١</span></span><span class="dot off" style="--c:#8a5a00"><span>٤</span></span><span class="dot on" style="--c:#8a5a00"><span>٢</span></span><span class="dot off" style="--c:#8a5a00"><span>٥</span></span><span class="dot off" style="--c:#8a5a00"><span>٣</span></span><span class="dot off" style="--c:#8a5a00"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢</strong></p>
-<p class="word">كلمة تبدأ به: <strong>باب</strong></p>
-<button type="button" class="listen" data-say="حرف باء. نقاطه: واحد، اثنان. كلمة تبدأ به: باب.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q2">تدريب صغير: ما نقاط حرف باء؟</p>
-<div role="group" aria-labelledby="q2"><button type="button" class="opt" data-correct="0" data-letter="باء">١-٣-٤-٥</button><button type="button" class="opt" data-correct="1" data-letter="باء">١-٢</button><button type="button" class="opt" data-correct="0" data-letter="باء">١-٢-٣</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam1"><h2 id="fam1">عائلة الباء ١-٢</h2><p class="famdesc">أساسها النقطتان ١ و٢، ونضيف نقطة من العمود الثاني.</p><div class="grid"><article class="card" style="background:#dbeafe;--fg:#1d4ed8">
-<h3><span class="big" aria-hidden="true">ف</span> حرف فاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف فاء بطريقة برايل">⠋</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#1d4ed8"><span>١</span></span><span class="dot on" style="--c:#1d4ed8"><span>٤</span></span><span class="dot on" style="--c:#1d4ed8"><span>٢</span></span><span class="dot off" style="--c:#1d4ed8"><span>٥</span></span><span class="dot off" style="--c:#1d4ed8"><span>٣</span></span><span class="dot off" style="--c:#1d4ed8"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٤</strong></p>
-<p class="word">كلمة تبدأ به: <strong>فراشة</strong></p>
-<button type="button" class="listen" data-say="حرف فاء. نقاطه: واحد، اثنان، أربعة. كلمة تبدأ به: فراشة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q101">تدريب صغير: ما نقاط حرف فاء؟</p>
-<div role="group" aria-labelledby="q101"><button type="button" class="opt" data-correct="0" data-letter="فاء">١-٢-٣-٥</button><button type="button" class="opt" data-correct="0" data-letter="فاء">١-٤-٦</button><button type="button" class="opt" data-correct="1" data-letter="فاء">١-٢-٤</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#fef3c7;--fg:#92400e">
-<h3><span class="big" aria-hidden="true">ه</span> حرف هاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف هاء بطريقة برايل">⠓</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#92400e"><span>١</span></span><span class="dot off" style="--c:#92400e"><span>٤</span></span><span class="dot on" style="--c:#92400e"><span>٢</span></span><span class="dot on" style="--c:#92400e"><span>٥</span></span><span class="dot off" style="--c:#92400e"><span>٣</span></span><span class="dot off" style="--c:#92400e"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>هلال</strong></p>
-<button type="button" class="listen" data-say="حرف هاء. نقاطه: واحد، اثنان، خمسة. كلمة تبدأ به: هلال.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q102">تدريب صغير: ما نقاط حرف هاء؟</p>
-<div role="group" aria-labelledby="q102"><button type="button" class="opt" data-correct="1" data-letter="هاء">١-٢-٥</button><button type="button" class="opt" data-correct="0" data-letter="هاء">١-٢-٤</button><button type="button" class="opt" data-correct="0" data-letter="هاء">١-٢</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#e0e7ff;--fg:#3730a3">
-<h3><span class="big" aria-hidden="true">غ</span> حرف غين</h3>
-<p class="braille" role="img" aria-label="شكل حرف غين بطريقة برايل">⠣</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#3730a3"><span>١</span></span><span class="dot off" style="--c:#3730a3"><span>٤</span></span><span class="dot on" style="--c:#3730a3"><span>٢</span></span><span class="dot off" style="--c:#3730a3"><span>٥</span></span><span class="dot off" style="--c:#3730a3"><span>٣</span></span><span class="dot on" style="--c:#3730a3"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>غيمة</strong></p>
-<button type="button" class="listen" data-say="حرف غين. نقاطه: واحد، اثنان، ستة. كلمة تبدأ به: غيمة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q103">تدريب صغير: ما نقاط حرف غين؟</p>
-<div role="group" aria-labelledby="q103"><button type="button" class="opt" data-correct="0" data-letter="غين">١-٣-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="غين">١-٢-٤</button><button type="button" class="opt" data-correct="1" data-letter="غين">١-٢-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#dcfce7;--fg:#166534">
-<h3><span class="big" aria-hidden="true">ض</span> حرف ضاد</h3>
-<p class="braille" role="img" aria-label="شكل حرف ضاد بطريقة برايل">⠫</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#166534"><span>١</span></span><span class="dot on" style="--c:#166534"><span>٤</span></span><span class="dot on" style="--c:#166534"><span>٢</span></span><span class="dot off" style="--c:#166534"><span>٥</span></span><span class="dot off" style="--c:#166534"><span>٣</span></span><span class="dot on" style="--c:#166534"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٤-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>ضفدع</strong></p>
-<button type="button" class="listen" data-say="حرف ضاد. نقاطه: واحد، اثنان، أربعة، ستة. كلمة تبدأ به: ضفدع.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q104">تدريب صغير: ما نقاط حرف ضاد؟</p>
-<div role="group" aria-labelledby="q104"><button type="button" class="opt" data-correct="0" data-letter="ضاد">١-٢</button><button type="button" class="opt" data-correct="1" data-letter="ضاد">١-٢-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="ضاد">٢-٣-٤-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam3"><h2 id="fam3">عائلة الكاف ١-٣</h2><p class="famdesc">أساسها النقطتان ١ و٣، وكل حرف يزيد نقطة أو نقطتين.</p><div class="grid"><article class="card" style="background:#dbeafe;--fg:#1d4ed8">
-<h3><span class="big" aria-hidden="true">ك</span> حرف كاف</h3>
-<p class="braille" role="img" aria-label="شكل حرف كاف بطريقة برايل">⠅</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#1d4ed8"><span>١</span></span><span class="dot off" style="--c:#1d4ed8"><span>٤</span></span><span class="dot off" style="--c:#1d4ed8"><span>٢</span></span><span class="dot off" style="--c:#1d4ed8"><span>٥</span></span><span class="dot on" style="--c:#1d4ed8"><span>٣</span></span><span class="dot off" style="--c:#1d4ed8"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٣</strong></p>
-<p class="word">كلمة تبدأ به: <strong>كتاب</strong></p>
-<button type="button" class="listen" data-say="حرف كاف. نقاطه: واحد، ثلاثة. كلمة تبدأ به: كتاب.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q4">تدريب صغير: ما نقاط حرف كاف؟</p>
-<div role="group" aria-labelledby="q4"><button type="button" class="opt" data-correct="0" data-letter="كاف">١-٣-٤</button><button type="button" class="opt" data-correct="0" data-letter="كاف">١-٣-٥-٦</button><button type="button" class="opt" data-correct="1" data-letter="كاف">١-٣</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#e0e7ff;--fg:#3730a3">
-<h3><span class="big" aria-hidden="true">م</span> حرف ميم</h3>
-<p class="braille" role="img" aria-label="شكل حرف ميم بطريقة برايل">⠍</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#3730a3"><span>١</span></span><span class="dot on" style="--c:#3730a3"><span>٤</span></span><span class="dot off" style="--c:#3730a3"><span>٢</span></span><span class="dot off" style="--c:#3730a3"><span>٥</span></span><span class="dot on" style="--c:#3730a3"><span>٣</span></span><span class="dot off" style="--c:#3730a3"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٣-٤</strong></p>
-<p class="word">كلمة تبدأ به: <strong>مدرسة</strong></p>
-<button type="button" class="listen" data-say="حرف ميم. نقاطه: واحد، ثلاثة، أربعة. كلمة تبدأ به: مدرسة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q5">تدريب صغير: ما نقاط حرف ميم؟</p>
-<div role="group" aria-labelledby="q5"><button type="button" class="opt" data-correct="0" data-letter="ميم">١-٢-٣</button><button type="button" class="opt" data-correct="1" data-letter="ميم">١-٣-٤</button><button type="button" class="opt" data-correct="0" data-letter="ميم">١-٣-٤-٥</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#f3e8ff;--fg:#6b21a8">
-<h3><span class="big" aria-hidden="true">ن</span> حرف نون</h3>
-<p class="braille" role="img" aria-label="شكل حرف نون بطريقة برايل">⠝</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#6b21a8"><span>١</span></span><span class="dot on" style="--c:#6b21a8"><span>٤</span></span><span class="dot off" style="--c:#6b21a8"><span>٢</span></span><span class="dot on" style="--c:#6b21a8"><span>٥</span></span><span class="dot on" style="--c:#6b21a8"><span>٣</span></span><span class="dot off" style="--c:#6b21a8"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٣-٤-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>نمر</strong></p>
-<button type="button" class="listen" data-say="حرف نون. نقاطه: واحد، ثلاثة، أربعة، خمسة. كلمة تبدأ به: نمر.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q6">تدريب صغير: ما نقاط حرف نون؟</p>
-<div role="group" aria-labelledby="q6"><button type="button" class="opt" data-correct="1" data-letter="نون">١-٣-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="نون">١-٣-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="نون">١-٢-٣-٥</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ffe4e6;--fg:#9f1239">
-<h3><span class="big" aria-hidden="true">خ</span> حرف خاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف خاء بطريقة برايل">⠭</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#9f1239"><span>١</span></span><span class="dot on" style="--c:#9f1239"><span>٤</span></span><span class="dot off" style="--c:#9f1239"><span>٢</span></span><span class="dot off" style="--c:#9f1239"><span>٥</span></span><span class="dot on" style="--c:#9f1239"><span>٣</span></span><span class="dot on" style="--c:#9f1239"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٣-٤-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>خبز</strong></p>
-<button type="button" class="listen" data-say="حرف خاء. نقاطه: واحد، ثلاثة، أربعة، ستة. كلمة تبدأ به: خبز.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q7">تدريب صغير: ما نقاط حرف خاء؟</p>
-<div role="group" aria-labelledby="q7"><button type="button" class="opt" data-correct="0" data-letter="خاء">١-٣-٥-٦</button><button type="button" class="opt" data-correct="0" data-letter="خاء">١-٢-٣-٤-٥</button><button type="button" class="opt" data-correct="1" data-letter="خاء">١-٣-٤-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#fef3c7;--fg:#92400e">
-<h3><span class="big" aria-hidden="true">ز</span> حرف زاي</h3>
-<p class="braille" role="img" aria-label="شكل حرف زاي بطريقة برايل">⠵</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#92400e"><span>١</span></span><span class="dot off" style="--c:#92400e"><span>٤</span></span><span class="dot off" style="--c:#92400e"><span>٢</span></span><span class="dot on" style="--c:#92400e"><span>٥</span></span><span class="dot on" style="--c:#92400e"><span>٣</span></span><span class="dot on" style="--c:#92400e"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٣-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>زرافة</strong></p>
-<button type="button" class="listen" data-say="حرف زاي. نقاطه: واحد، ثلاثة، خمسة، ستة. كلمة تبدأ به: زرافة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q8">تدريب صغير: ما نقاط حرف زاي؟</p>
-<div role="group" aria-labelledby="q8"><button type="button" class="opt" data-correct="0" data-letter="زاي">١-٢-٣-٥-٦</button><button type="button" class="opt" data-correct="1" data-letter="زاي">١-٣-٥-٦</button><button type="button" class="opt" data-correct="0" data-letter="زاي">١-٢-٣</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam8"><h2 id="fam8">عائلة اللام ١-٢-٣</h2><p class="famdesc">أساسها ثلاث نقاط، ثم تزيد النقاط في العمود الثاني.</p><div class="grid"><article class="card" style="background:#dcfce7;--fg:#166534">
-<h3><span class="big" aria-hidden="true">ل</span> حرف لام</h3>
-<p class="braille" role="img" aria-label="شكل حرف لام بطريقة برايل">⠇</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#166534"><span>١</span></span><span class="dot off" style="--c:#166534"><span>٤</span></span><span class="dot on" style="--c:#166534"><span>٢</span></span><span class="dot off" style="--c:#166534"><span>٥</span></span><span class="dot on" style="--c:#166534"><span>٣</span></span><span class="dot off" style="--c:#166534"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٣</strong></p>
-<p class="word">كلمة تبدأ به: <strong>ليمون</strong></p>
-<button type="button" class="listen" data-say="حرف لام. نقاطه: واحد، اثنان، ثلاثة. كلمة تبدأ به: ليمون.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q9">تدريب صغير: ما نقاط حرف لام؟</p>
-<div role="group" aria-labelledby="q9"><button type="button" class="opt" data-correct="1" data-letter="لام">١-٢-٣</button><button type="button" class="opt" data-correct="0" data-letter="لام">١-٢-٣-٥</button><button type="button" class="opt" data-correct="0" data-letter="لام">١-٢-٣-٤-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#fee2e2;--fg:#991b1b">
-<h3><span class="big" aria-hidden="true">ر</span> حرف راء</h3>
-<p class="braille" role="img" aria-label="شكل حرف راء بطريقة برايل">⠗</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#991b1b"><span>١</span></span><span class="dot off" style="--c:#991b1b"><span>٤</span></span><span class="dot on" style="--c:#991b1b"><span>٢</span></span><span class="dot on" style="--c:#991b1b"><span>٥</span></span><span class="dot on" style="--c:#991b1b"><span>٣</span></span><span class="dot off" style="--c:#991b1b"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٣-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>رمان</strong></p>
-<button type="button" class="listen" data-say="حرف راء. نقاطه: واحد، اثنان، ثلاثة، خمسة. كلمة تبدأ به: رمان.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q10">تدريب صغير: ما نقاط حرف راء؟</p>
-<div role="group" aria-labelledby="q10"><button type="button" class="opt" data-correct="0" data-letter="راء">١-٢-٣-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="راء">١</button><button type="button" class="opt" data-correct="1" data-letter="راء">١-٢-٣-٥</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#e0f2fe;--fg:#075985">
-<h3><span class="big" aria-hidden="true">ق</span> حرف قاف</h3>
-<p class="braille" role="img" aria-label="شكل حرف قاف بطريقة برايل">⠟</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#075985"><span>١</span></span><span class="dot on" style="--c:#075985"><span>٤</span></span><span class="dot on" style="--c:#075985"><span>٢</span></span><span class="dot on" style="--c:#075985"><span>٥</span></span><span class="dot on" style="--c:#075985"><span>٣</span></span><span class="dot off" style="--c:#075985"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٣-٤-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>قمر</strong></p>
-<button type="button" class="listen" data-say="حرف قاف. نقاطه: واحد، اثنان، ثلاثة، أربعة، خمسة. كلمة تبدأ به: قمر.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q11">تدريب صغير: ما نقاط حرف قاف؟</p>
-<div role="group" aria-labelledby="q11"><button type="button" class="opt" data-correct="0" data-letter="قاف">١-٢</button><button type="button" class="opt" data-correct="1" data-letter="قاف">١-٢-٣-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="قاف">١-٢-٣-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ede9fe;--fg:#5b21b6">
-<h3><span class="big" aria-hidden="true">ع</span> حرف عين</h3>
-<p class="braille" role="img" aria-label="شكل حرف عين بطريقة برايل">⠷</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#5b21b6"><span>١</span></span><span class="dot off" style="--c:#5b21b6"><span>٤</span></span><span class="dot on" style="--c:#5b21b6"><span>٢</span></span><span class="dot on" style="--c:#5b21b6"><span>٥</span></span><span class="dot on" style="--c:#5b21b6"><span>٣</span></span><span class="dot on" style="--c:#5b21b6"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٣-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>عنب</strong></p>
-<button type="button" class="listen" data-say="حرف عين. نقاطه: واحد، اثنان، ثلاثة، خمسة، ستة. كلمة تبدأ به: عنب.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q12">تدريب صغير: ما نقاط حرف عين؟</p>
-<div role="group" aria-labelledby="q12"><button type="button" class="opt" data-correct="1" data-letter="عين">١-٢-٣-٥-٦</button><button type="button" class="opt" data-correct="0" data-letter="عين">١-٢-٣-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="عين">١-٣-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ffedd5;--fg:#9a3412">
-<h3><span class="big" aria-hidden="true">ص</span> حرف صاد</h3>
-<p class="braille" role="img" aria-label="شكل حرف صاد بطريقة برايل">⠯</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#9a3412"><span>١</span></span><span class="dot on" style="--c:#9a3412"><span>٤</span></span><span class="dot on" style="--c:#9a3412"><span>٢</span></span><span class="dot off" style="--c:#9a3412"><span>٥</span></span><span class="dot on" style="--c:#9a3412"><span>٣</span></span><span class="dot on" style="--c:#9a3412"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٣-٤-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>صقر</strong></p>
-<button type="button" class="listen" data-say="حرف صاد. نقاطه: واحد، اثنان، ثلاثة، أربعة، ستة. كلمة تبدأ به: صقر.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q13">تدريب صغير: ما نقاط حرف صاد؟</p>
-<div role="group" aria-labelledby="q13"><button type="button" class="opt" data-correct="0" data-letter="صاد">١</button><button type="button" class="opt" data-correct="0" data-letter="صاد">١-٣</button><button type="button" class="opt" data-correct="1" data-letter="صاد">١-٢-٣-٤-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ccfbf1;--fg:#0f766e">
-<h3><span class="big" aria-hidden="true">ظ</span> حرف ظاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف ظاء بطريقة برايل">⠿</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#0f766e"><span>١</span></span><span class="dot on" style="--c:#0f766e"><span>٤</span></span><span class="dot on" style="--c:#0f766e"><span>٢</span></span><span class="dot on" style="--c:#0f766e"><span>٥</span></span><span class="dot on" style="--c:#0f766e"><span>٣</span></span><span class="dot on" style="--c:#0f766e"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٢-٣-٤-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>ظبي</strong></p>
-<button type="button" class="listen" data-say="حرف ظاء. نقاطه: واحد، اثنان، ثلاثة، أربعة، خمسة، ستة. كل النقاط ممتلئة. كلمة تبدأ به: ظبي.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q14">تدريب صغير: ما نقاط حرف ظاء؟</p>
-<div role="group" aria-labelledby="q14"><button type="button" class="opt" data-correct="0" data-letter="ظاء">١-٢-٣-٤-٦</button><button type="button" class="opt" data-correct="1" data-letter="ظاء">١-٢-٣-٤-٥-٦</button><button type="button" class="opt" data-correct="0" data-letter="ظاء">١-٢-٣-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam4"><h2 id="fam4">عائلة النقطة الأولى والعمود الثاني</h2><p class="famdesc">تبدأ كلها بالنقطة ١، وبقية نقاطها في العمود الثاني.</p><div class="grid"><article class="card" style="background:#ffe3e3;--fg:#b42318">
-<h3><span class="big" aria-hidden="true">ح</span> حرف حاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف حاء بطريقة برايل">⠱</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#b42318"><span>١</span></span><span class="dot off" style="--c:#b42318"><span>٤</span></span><span class="dot off" style="--c:#b42318"><span>٢</span></span><span class="dot on" style="--c:#b42318"><span>٥</span></span><span class="dot off" style="--c:#b42318"><span>٣</span></span><span class="dot on" style="--c:#b42318"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>حصان</strong></p>
-<button type="button" class="listen" data-say="حرف حاء. نقاطه: واحد، خمسة، ستة. كلمة تبدأ به: حصان.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q105">تدريب صغير: ما نقاط حرف حاء؟</p>
-<div role="group" aria-labelledby="q105"><button type="button" class="opt" data-correct="0" data-letter="حاء">٢-٤-٥-٦</button><button type="button" class="opt" data-correct="0" data-letter="حاء">٢-٣-٤-٥</button><button type="button" class="opt" data-correct="1" data-letter="حاء">١-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#e0f2fe;--fg:#075985">
-<h3><span class="big" aria-hidden="true">د</span> حرف دال</h3>
-<p class="braille" role="img" aria-label="شكل حرف دال بطريقة برايل">⠙</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#075985"><span>١</span></span><span class="dot on" style="--c:#075985"><span>٤</span></span><span class="dot off" style="--c:#075985"><span>٢</span></span><span class="dot on" style="--c:#075985"><span>٥</span></span><span class="dot off" style="--c:#075985"><span>٣</span></span><span class="dot off" style="--c:#075985"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٤-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>دجاجة</strong></p>
-<button type="button" class="listen" data-say="حرف دال. نقاطه: واحد، أربعة، خمسة. كلمة تبدأ به: دجاجة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q106">تدريب صغير: ما نقاط حرف دال؟</p>
-<div role="group" aria-labelledby="q106"><button type="button" class="opt" data-correct="1" data-letter="دال">١-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="دال">١-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="دال">١-٣-٤-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#fff0c2;--fg:#8a5a00">
-<h3><span class="big" aria-hidden="true">ش</span> حرف شين</h3>
-<p class="braille" role="img" aria-label="شكل حرف شين بطريقة برايل">⠩</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#8a5a00"><span>١</span></span><span class="dot on" style="--c:#8a5a00"><span>٤</span></span><span class="dot off" style="--c:#8a5a00"><span>٢</span></span><span class="dot off" style="--c:#8a5a00"><span>٥</span></span><span class="dot off" style="--c:#8a5a00"><span>٣</span></span><span class="dot on" style="--c:#8a5a00"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٤-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>شمس</strong></p>
-<button type="button" class="listen" data-say="حرف شين. نقاطه: واحد، أربعة، ستة. كلمة تبدأ به: شمس.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q107">تدريب صغير: ما نقاط حرف شين؟</p>
-<div role="group" aria-labelledby="q107"><button type="button" class="opt" data-correct="1" data-letter="شين">١-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="شين">٢-٣-٤</button><button type="button" class="opt" data-correct="0" data-letter="شين">١-٣-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#f3e8ff;--fg:#6b21a8">
-<h3><span class="big" aria-hidden="true">ث</span> حرف ثاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف ثاء بطريقة برايل">⠹</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on" style="--c:#6b21a8"><span>١</span></span><span class="dot on" style="--c:#6b21a8"><span>٤</span></span><span class="dot off" style="--c:#6b21a8"><span>٢</span></span><span class="dot on" style="--c:#6b21a8"><span>٥</span></span><span class="dot off" style="--c:#6b21a8"><span>٣</span></span><span class="dot on" style="--c:#6b21a8"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>١-٤-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>ثعلب</strong></p>
-<button type="button" class="listen" data-say="حرف ثاء. نقاطه: واحد، أربعة، خمسة، ستة. كلمة تبدأ به: ثعلب.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q108">تدريب صغير: ما نقاط حرف ثاء؟</p>
-<div role="group" aria-labelledby="q108"><button type="button" class="opt" data-correct="0" data-letter="ثاء">١-٢-٤</button><button type="button" class="opt" data-correct="0" data-letter="ثاء">١-٤-٦</button><button type="button" class="opt" data-correct="1" data-letter="ثاء">١-٤-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam5"><h2 id="fam5">عائلة الياء ٢-٤</h2><p class="famdesc">أساسها النقطتان ٢ و٤، ثم تزيد النقاط خطوة خطوة.</p><div class="grid"><article class="card" style="background:#dcfce7;--fg:#166534">
-<h3><span class="big" aria-hidden="true">ي</span> حرف ياء</h3>
-<p class="braille" role="img" aria-label="شكل حرف ياء بطريقة برايل">⠊</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#166534"><span>١</span></span><span class="dot on" style="--c:#166534"><span>٤</span></span><span class="dot on" style="--c:#166534"><span>٢</span></span><span class="dot off" style="--c:#166534"><span>٥</span></span><span class="dot off" style="--c:#166534"><span>٣</span></span><span class="dot off" style="--c:#166534"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٤</strong></p>
-<p class="word">كلمة تبدأ به: <strong>يد</strong></p>
-<button type="button" class="listen" data-say="حرف ياء. نقاطه: اثنان، أربعة. كلمة تبدأ به: يد.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q109">تدريب صغير: ما نقاط حرف ياء؟</p>
-<div role="group" aria-labelledby="q109"><button type="button" class="opt" data-correct="0" data-letter="ياء">٢-٣-٤-٥</button><button type="button" class="opt" data-correct="1" data-letter="ياء">٢-٤</button><button type="button" class="opt" data-correct="0" data-letter="ياء">١-٢-٤-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ffedd5;--fg:#9a3412">
-<h3><span class="big" aria-hidden="true">ج</span> حرف جيم</h3>
-<p class="braille" role="img" aria-label="شكل حرف جيم بطريقة برايل">⠚</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#9a3412"><span>١</span></span><span class="dot on" style="--c:#9a3412"><span>٤</span></span><span class="dot on" style="--c:#9a3412"><span>٢</span></span><span class="dot on" style="--c:#9a3412"><span>٥</span></span><span class="dot off" style="--c:#9a3412"><span>٣</span></span><span class="dot off" style="--c:#9a3412"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٤-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>جمل</strong></p>
-<button type="button" class="listen" data-say="حرف جيم. نقاطه: اثنان، أربعة، خمسة. كلمة تبدأ به: جمل.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q110">تدريب صغير: ما نقاط حرف جيم؟</p>
-<div role="group" aria-labelledby="q110"><button type="button" class="opt" data-correct="0" data-letter="جيم">١-٢-٣-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="جيم">١-٢-٣-٤-٥</button><button type="button" class="opt" data-correct="1" data-letter="جيم">٢-٤-٥</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ffe4e6;--fg:#9f1239">
-<h3><span class="big" aria-hidden="true">و</span> حرف واو</h3>
-<p class="braille" role="img" aria-label="شكل حرف واو بطريقة برايل">⠺</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#9f1239"><span>١</span></span><span class="dot on" style="--c:#9f1239"><span>٤</span></span><span class="dot on" style="--c:#9f1239"><span>٢</span></span><span class="dot on" style="--c:#9f1239"><span>٥</span></span><span class="dot off" style="--c:#9f1239"><span>٣</span></span><span class="dot on" style="--c:#9f1239"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٤-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>وردة</strong></p>
-<button type="button" class="listen" data-say="حرف واو. نقاطه: اثنان، أربعة، خمسة، ستة. كلمة تبدأ به: وردة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q111">تدريب صغير: ما نقاط حرف واو؟</p>
-<div role="group" aria-labelledby="q111"><button type="button" class="opt" data-correct="1" data-letter="واو">٢-٤-٥-٦</button><button type="button" class="opt" data-correct="0" data-letter="واو">٢-٣-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="واو">١-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam6"><h2 id="fam6">عائلة السين ٢-٣-٤</h2><p class="famdesc">أساسها ثلاث نقاط، ثم تزيد النقاط في العمود الثاني.</p><div class="grid"><article class="card" style="background:#dbeafe;--fg:#1d4ed8">
-<h3><span class="big" aria-hidden="true">س</span> حرف سين</h3>
-<p class="braille" role="img" aria-label="شكل حرف سين بطريقة برايل">⠎</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#1d4ed8"><span>١</span></span><span class="dot on" style="--c:#1d4ed8"><span>٤</span></span><span class="dot on" style="--c:#1d4ed8"><span>٢</span></span><span class="dot off" style="--c:#1d4ed8"><span>٥</span></span><span class="dot on" style="--c:#1d4ed8"><span>٣</span></span><span class="dot off" style="--c:#1d4ed8"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٣-٤</strong></p>
-<p class="word">كلمة تبدأ به: <strong>سمكة</strong></p>
-<button type="button" class="listen" data-say="حرف سين. نقاطه: اثنان، ثلاثة، أربعة. كلمة تبدأ به: سمكة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q112">تدريب صغير: ما نقاط حرف سين؟</p>
-<div role="group" aria-labelledby="q112"><button type="button" class="opt" data-correct="1" data-letter="سين">٢-٣-٤</button><button type="button" class="opt" data-correct="0" data-letter="سين">٢-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="سين">١-٣-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#fee2e2;--fg:#991b1b">
-<h3><span class="big" aria-hidden="true">ت</span> حرف تاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف تاء بطريقة برايل">⠞</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#991b1b"><span>١</span></span><span class="dot on" style="--c:#991b1b"><span>٤</span></span><span class="dot on" style="--c:#991b1b"><span>٢</span></span><span class="dot on" style="--c:#991b1b"><span>٥</span></span><span class="dot on" style="--c:#991b1b"><span>٣</span></span><span class="dot off" style="--c:#991b1b"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٣-٤-٥</strong></p>
-<p class="word">كلمة تبدأ به: <strong>تفاح</strong></p>
-<button type="button" class="listen" data-say="حرف تاء. نقاطه: اثنان، ثلاثة، أربعة، خمسة. كلمة تبدأ به: تفاح.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q113">تدريب صغير: ما نقاط حرف تاء؟</p>
-<div role="group" aria-labelledby="q113"><button type="button" class="opt" data-correct="0" data-letter="تاء">٢-٣-٤-٦</button><button type="button" class="opt" data-correct="1" data-letter="تاء">٢-٣-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="تاء">١-٤-٥</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ccfbf1;--fg:#0f766e">
-<h3><span class="big" aria-hidden="true">ذ</span> حرف ذال</h3>
-<p class="braille" role="img" aria-label="شكل حرف ذال بطريقة برايل">⠮</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#0f766e"><span>١</span></span><span class="dot on" style="--c:#0f766e"><span>٤</span></span><span class="dot on" style="--c:#0f766e"><span>٢</span></span><span class="dot off" style="--c:#0f766e"><span>٥</span></span><span class="dot on" style="--c:#0f766e"><span>٣</span></span><span class="dot on" style="--c:#0f766e"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٣-٤-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>ذئب</strong></p>
-<button type="button" class="listen" data-say="حرف ذال. نقاطه: اثنان، ثلاثة، أربعة، ستة. كلمة تبدأ به: ذئب.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q114">تدريب صغير: ما نقاط حرف ذال؟</p>
-<div role="group" aria-labelledby="q114"><button type="button" class="opt" data-correct="1" data-letter="ذال">٢-٣-٤-٦</button><button type="button" class="opt" data-correct="0" data-letter="ذال">١-٢-٤</button><button type="button" class="opt" data-correct="0" data-letter="ذال">٢-٣-٤-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article><article class="card" style="background:#ede9fe;--fg:#5b21b6">
-<h3><span class="big" aria-hidden="true">ط</span> حرف طاء</h3>
-<p class="braille" role="img" aria-label="شكل حرف طاء بطريقة برايل">⠾</p>
-<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off" style="--c:#5b21b6"><span>١</span></span><span class="dot on" style="--c:#5b21b6"><span>٤</span></span><span class="dot on" style="--c:#5b21b6"><span>٢</span></span><span class="dot on" style="--c:#5b21b6"><span>٥</span></span><span class="dot on" style="--c:#5b21b6"><span>٣</span></span><span class="dot on" style="--c:#5b21b6"><span>٦</span></span></div>
-<p class="dots">النقاط: <strong>٢-٣-٤-٥-٦</strong></p>
-<p class="word">كلمة تبدأ به: <strong>طائرة</strong></p>
-<button type="button" class="listen" data-say="حرف طاء. نقاطه: اثنان، ثلاثة، أربعة، خمسة، ستة. كلمة تبدأ به: طائرة.">🔊 اسمع الحرف ونقاطه</button>
-<div class="quiz"><p id="q115">تدريب صغير: ما نقاط حرف طاء؟</p>
-<div role="group" aria-labelledby="q115"><button type="button" class="opt" data-correct="0" data-letter="طاء">٢-٤-٥</button><button type="button" class="opt" data-correct="0" data-letter="طاء">٢-٤</button><button type="button" class="opt" data-correct="1" data-letter="طاء">٢-٣-٤-٥-٦</button></div>
-<p class="feedback" aria-live="polite"></p></div></article></div></section></main>
-<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني.</p><p>تطوير أحمد سهلي</p><p>للتواصل واتساب: <a href="https://wa.me/966554407186">+966554407186</a></p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdIQ_Jnx8QiphD8xvTOTNw4tGaKHPEUYI3uh0-L4YmeXICXsA/viewform" target="_blank" rel="noopener" aria-label="إرسال بلاغ أو اقتراح، يفتح نموذجًا في نافذة جديدة">بلاغ أو اقتراح</a></p></footer>
+<p>منصة تعليمية للأطفال المكفوفين وأسرهم: نتعلّم الحروف عائلةً عائلة، فكل عائلة تبدأ بنقاط أساسية ثم تزيد نقطة فتولد حروف جديدة. رمز برايل على الشاشة يساعد على الفهم، ولا يغني عن تعلّم القراءة اللمسية بالأصابع.</p>
+<p class="score" id="score" aria-live="polite">نجومي: ٠</p>
+<p><button type="button" id="install" class="hidden">تثبيت التطبيق على الجهاز</button></p>
+<div class="panel" aria-labelledby="soundh"><h2 id="soundh">الصوت</h2>
+<button type="button" id="stopSound">إيقاف الصوت</button>
+<button type="button" id="replaySound">إعادة آخر صوت</button>
+<label for="rate">سرعة الصوت</label>
+<select id="rate"><option value="0.7">بطيئة</option><option value="0.85" selected>متوسطة</option><option value="1.1">سريعة</option></select>
+<p>الصوت بصوت عربي من جهازك إن توفر؛ وكل معلومة منطوقة مكتوبة أيضًا على الشاشة.</p></div>
+<nav aria-label="أقسام المنصة">
+<a class="btn" href="#start">ابدأ التعلم</a><a class="btn" href="#families">العائلات البنائية</a><a class="btn" href="#lab">مختبر برايل</a><a class="btn" href="#training">التدريبات والألعاب</a><a class="btn" href="#progress">تقدمي وإنجازاتي</a><a class="btn" href="#family">دليل الأسرة</a><a class="btn" href="#guide">دليل برايل</a>
+</nav></header>
+<main id="main">
+<section id="start" aria-labelledby="starth"><h2 id="starth">ابدأ التعلم</h2>
+<div class="panel"><h3>من يتعلّم الآن؟</h3>
+<label for="profileSel">اختر الطفل</label> <select id="profileSel"></select>
+<p><label for="newName">اسم أو اسم مستعار لطفل جديد</label> <input id="newName" autocomplete="off"> <button type="button" id="addProfile">إضافة طفل</button></p>
+<p>يُحفظ التقدم على هذا الجهاز فقط، ولا تُجمع بيانات شخصية.</p></div>
+<h3>المستويات التعليمية</h3><ol>
+<li><strong>اكتشاف خلية برايل:</strong> النقاط الست وأماكنها في <a href="#lab">مختبر برايل</a>.</li>
+<li><strong>الحروف الأساسية:</strong> حرف واحد في كل مرة، ومسارنا الأساسي: الألف، الباء، الخاء، الراء، الزاي، الكاف، اللام، الميم، النون.</li>
+<li><strong>العائلات البنائية:</strong> النقاط الأساسية ثم الإضافة التدريجية والمقارنة بين الحروف.</li>
+<li><strong>التدريب:</strong> أسئلة متنوعة واسترجاع من الذاكرة في <a href="#training">التدريبات والألعاب</a>.</li>
+<li><strong>التطبيق:</strong> تكوين كلمات قصيرة وقراءتها في مختبر برايل.</li></ol>
+<p>يمكن إعادة أي درس دون قيود، والسرعة ليست شرطًا للمكافأة.</p></section>
+
+<section id="families" aria-labelledby="famh"><h2 id="famh">العائلات البنائية</h2>
+<p>تصنيف العائلات اجتهاد تعليمي لربط الحروف بنقاط مشتركة، وليس معيارًا رسميًا؛ أما تركيبات النقاط نفسها فمتحقق منها بجدول برايل العربي الموحد من مركز مدى.</p>
+<section aria-labelledby="fam0"><h3 id="fam0">عائلة النقطة الأولى</h3><p>نبدأ بنقطة واحدة، ثم تزيد النقاط خطوة خطوة.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">ا</span> حرف ألف</h4>
+<p class="braille" role="img" aria-label="رمز حرف ألف ببرايل، نقاطه ١">⠁</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot off">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١</strong></p><p>كلمة تبدأ به: <strong>أسد</strong></p>
+<button type="button" data-say="حرف ألف. نقاطه ١. كلمة تبدأ به أسد.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ألف">أتممت درس ألف</button>
+<div class="quiz"><p id="q-ألف">تدريب صغير: ما نقاط حرف ألف؟</p><div role="group" aria-labelledby="q-ألف" data-cardquiz="ألف"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ب</span> حرف باء</h4>
+<p class="braille" role="img" aria-label="رمز حرف باء ببرايل، نقاطه ١-٢">⠃</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٢</strong></p><p>كلمة تبدأ به: <strong>باب</strong></p>
+<button type="button" data-say="حرف باء. نقاطه ١-٢. كلمة تبدأ به باب.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="باء">أتممت درس باء</button>
+<div class="quiz"><p id="q-باء">تدريب صغير: ما نقاط حرف باء؟</p><div role="group" aria-labelledby="q-باء" data-cardquiz="باء"></div><p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam1"><h3 id="fam1">عائلة الباء ١-٢</h3><p>أساسها النقطتان ١ و٢، ونضيف نقطة من العمود الثاني.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">ف</span> حرف فاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف فاء ببرايل، نقاطه ١-٢-٤">⠋</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٢-٤</strong></p><p>كلمة تبدأ به: <strong>فراشة</strong></p>
+<button type="button" data-say="حرف فاء. نقاطه ١-٢-٤. كلمة تبدأ به فراشة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="فاء">أتممت درس فاء</button>
+<div class="quiz"><p id="q-فاء">تدريب صغير: ما نقاط حرف فاء؟</p><div role="group" aria-labelledby="q-فاء" data-cardquiz="فاء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ه</span> حرف هاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف هاء ببرايل، نقاطه ١-٢-٥">⠓</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٢-٥</strong></p><p>كلمة تبدأ به: <strong>هلال</strong></p>
+<button type="button" data-say="حرف هاء. نقاطه ١-٢-٥. كلمة تبدأ به هلال.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="هاء">أتممت درس هاء</button>
+<div class="quiz"><p id="q-هاء">تدريب صغير: ما نقاط حرف هاء؟</p><div role="group" aria-labelledby="q-هاء" data-cardquiz="هاء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">غ</span> حرف غين</h4>
+<p class="braille" role="img" aria-label="رمز حرف غين ببرايل، نقاطه ١-٢-٦">⠣</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٢-٦</strong></p><p>كلمة تبدأ به: <strong>غيمة</strong></p>
+<button type="button" data-say="حرف غين. نقاطه ١-٢-٦. كلمة تبدأ به غيمة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="غين">أتممت درس غين</button>
+<div class="quiz"><p id="q-غين">تدريب صغير: ما نقاط حرف غين؟</p><div role="group" aria-labelledby="q-غين" data-cardquiz="غين"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ض</span> حرف ضاد</h4>
+<p class="braille" role="img" aria-label="رمز حرف ضاد ببرايل، نقاطه ١-٢-٤-٦">⠫</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٢-٤-٦</strong></p><p>كلمة تبدأ به: <strong>ضفدع</strong></p>
+<button type="button" data-say="حرف ضاد. نقاطه ١-٢-٤-٦. كلمة تبدأ به ضفدع.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ضاد">أتممت درس ضاد</button>
+<div class="quiz"><p id="q-ضاد">تدريب صغير: ما نقاط حرف ضاد؟</p><div role="group" aria-labelledby="q-ضاد" data-cardquiz="ضاد"></div><p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam2"><h3 id="fam2">عائلة الكاف ١-٣</h3><p>أساسها النقطتان ١ و٣، وكل حرف يزيد نقطة أو نقطتين.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">ك</span> حرف كاف</h4>
+<p class="braille" role="img" aria-label="رمز حرف كاف ببرايل، نقاطه ١-٣">⠅</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot off">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٣</strong></p><p>كلمة تبدأ به: <strong>كتاب</strong></p>
+<button type="button" data-say="حرف كاف. نقاطه ١-٣. كلمة تبدأ به كتاب.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="كاف">أتممت درس كاف</button>
+<div class="quiz"><p id="q-كاف">تدريب صغير: ما نقاط حرف كاف؟</p><div role="group" aria-labelledby="q-كاف" data-cardquiz="كاف"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">م</span> حرف ميم</h4>
+<p class="braille" role="img" aria-label="رمز حرف ميم ببرايل، نقاطه ١-٣-٤">⠍</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot off">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٣-٤</strong></p><p>كلمة تبدأ به: <strong>مدرسة</strong></p>
+<button type="button" data-say="حرف ميم. نقاطه ١-٣-٤. كلمة تبدأ به مدرسة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ميم">أتممت درس ميم</button>
+<div class="quiz"><p id="q-ميم">تدريب صغير: ما نقاط حرف ميم؟</p><div role="group" aria-labelledby="q-ميم" data-cardquiz="ميم"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ن</span> حرف نون</h4>
+<p class="braille" role="img" aria-label="رمز حرف نون ببرايل، نقاطه ١-٣-٤-٥">⠝</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot off">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٣-٤-٥</strong></p><p>كلمة تبدأ به: <strong>نمر</strong></p>
+<button type="button" data-say="حرف نون. نقاطه ١-٣-٤-٥. كلمة تبدأ به نمر.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="نون">أتممت درس نون</button>
+<div class="quiz"><p id="q-نون">تدريب صغير: ما نقاط حرف نون؟</p><div role="group" aria-labelledby="q-نون" data-cardquiz="نون"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">خ</span> حرف خاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف خاء ببرايل، نقاطه ١-٣-٤-٦">⠭</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot off">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٣-٤-٦</strong></p><p>كلمة تبدأ به: <strong>خبز</strong></p>
+<button type="button" data-say="حرف خاء. نقاطه ١-٣-٤-٦. كلمة تبدأ به خبز.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="خاء">أتممت درس خاء</button>
+<div class="quiz"><p id="q-خاء">تدريب صغير: ما نقاط حرف خاء؟</p><div role="group" aria-labelledby="q-خاء" data-cardquiz="خاء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ز</span> حرف زاي</h4>
+<p class="braille" role="img" aria-label="رمز حرف زاي ببرايل، نقاطه ١-٣-٥-٦">⠵</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot off">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٣-٥-٦</strong></p><p>كلمة تبدأ به: <strong>زرافة</strong></p>
+<button type="button" data-say="حرف زاي. نقاطه ١-٣-٥-٦. كلمة تبدأ به زرافة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="زاي">أتممت درس زاي</button>
+<div class="quiz"><p id="q-زاي">تدريب صغير: ما نقاط حرف زاي؟</p><div role="group" aria-labelledby="q-زاي" data-cardquiz="زاي"></div><p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam3"><h3 id="fam3">عائلة اللام ١-٢-٣</h3><p>أساسها ثلاث نقاط، ثم تزيد النقاط في العمود الثاني.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">ل</span> حرف لام</h4>
+<p class="braille" role="img" aria-label="رمز حرف لام ببرايل، نقاطه ١-٢-٣">⠇</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٢-٣</strong></p><p>كلمة تبدأ به: <strong>ليمون</strong></p>
+<button type="button" data-say="حرف لام. نقاطه ١-٢-٣. كلمة تبدأ به ليمون.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="لام">أتممت درس لام</button>
+<div class="quiz"><p id="q-لام">تدريب صغير: ما نقاط حرف لام؟</p><div role="group" aria-labelledby="q-لام" data-cardquiz="لام"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ر</span> حرف راء</h4>
+<p class="braille" role="img" aria-label="رمز حرف راء ببرايل، نقاطه ١-٢-٣-٥">⠗</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٢-٣-٥</strong></p><p>كلمة تبدأ به: <strong>رمان</strong></p>
+<button type="button" data-say="حرف راء. نقاطه ١-٢-٣-٥. كلمة تبدأ به رمان.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="راء">أتممت درس راء</button>
+<div class="quiz"><p id="q-راء">تدريب صغير: ما نقاط حرف راء؟</p><div role="group" aria-labelledby="q-راء" data-cardquiz="راء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ق</span> حرف قاف</h4>
+<p class="braille" role="img" aria-label="رمز حرف قاف ببرايل، نقاطه ١-٢-٣-٤-٥">⠟</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٢-٣-٤-٥</strong></p><p>كلمة تبدأ به: <strong>قمر</strong></p>
+<button type="button" data-say="حرف قاف. نقاطه ١-٢-٣-٤-٥. كلمة تبدأ به قمر.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="قاف">أتممت درس قاف</button>
+<div class="quiz"><p id="q-قاف">تدريب صغير: ما نقاط حرف قاف؟</p><div role="group" aria-labelledby="q-قاف" data-cardquiz="قاف"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ع</span> حرف عين</h4>
+<p class="braille" role="img" aria-label="رمز حرف عين ببرايل، نقاطه ١-٢-٣-٥-٦">⠷</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٢-٣-٥-٦</strong></p><p>كلمة تبدأ به: <strong>عنب</strong></p>
+<button type="button" data-say="حرف عين. نقاطه ١-٢-٣-٥-٦. كلمة تبدأ به عنب.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="عين">أتممت درس عين</button>
+<div class="quiz"><p id="q-عين">تدريب صغير: ما نقاط حرف عين؟</p><div role="group" aria-labelledby="q-عين" data-cardquiz="عين"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ص</span> حرف صاد</h4>
+<p class="braille" role="img" aria-label="رمز حرف صاد ببرايل، نقاطه ١-٢-٣-٤-٦">⠯</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٢-٣-٤-٦</strong></p><p>كلمة تبدأ به: <strong>صقر</strong></p>
+<button type="button" data-say="حرف صاد. نقاطه ١-٢-٣-٤-٦. كلمة تبدأ به صقر.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="صاد">أتممت درس صاد</button>
+<div class="quiz"><p id="q-صاد">تدريب صغير: ما نقاط حرف صاد؟</p><div role="group" aria-labelledby="q-صاد" data-cardquiz="صاد"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ظ</span> حرف ظاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف ظاء ببرايل، نقاطه ١-٢-٣-٤-٥-٦">⠿</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٢-٣-٤-٥-٦</strong></p><p>كلمة تبدأ به: <strong>ظبي</strong></p>
+<button type="button" data-say="حرف ظاء. نقاطه ١-٢-٣-٤-٥-٦. كلمة تبدأ به ظبي.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ظاء">أتممت درس ظاء</button>
+<div class="quiz"><p id="q-ظاء">تدريب صغير: ما نقاط حرف ظاء؟</p><div role="group" aria-labelledby="q-ظاء" data-cardquiz="ظاء"></div><p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam4"><h3 id="fam4">عائلة النقطة الأولى والعمود الثاني</h3><p>تبدأ كلها بالنقطة ١، وبقية نقاطها في العمود الثاني. الثاء هي الحاء مع إضافة النقطة ٤، والدال والشين فرعان من الأساس نفسه.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">ح</span> حرف حاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف حاء ببرايل، نقاطه ١-٥-٦">⠱</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot off">٤</span><span class="dot off">٢</span><span class="dot on">٥</span><span class="dot off">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٥-٦</strong></p><p>كلمة تبدأ به: <strong>حصان</strong></p>
+<button type="button" data-say="حرف حاء. نقاطه ١-٥-٦. كلمة تبدأ به حصان.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="حاء">أتممت درس حاء</button>
+<div class="quiz"><p id="q-حاء">تدريب صغير: ما نقاط حرف حاء؟</p><div role="group" aria-labelledby="q-حاء" data-cardquiz="حاء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">د</span> حرف دال</h4>
+<p class="braille" role="img" aria-label="رمز حرف دال ببرايل، نقاطه ١-٤-٥">⠙</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot off">٢</span><span class="dot on">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>١-٤-٥</strong></p><p>كلمة تبدأ به: <strong>دجاجة</strong></p>
+<button type="button" data-say="حرف دال. نقاطه ١-٤-٥. كلمة تبدأ به دجاجة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="دال">أتممت درس دال</button>
+<div class="quiz"><p id="q-دال">تدريب صغير: ما نقاط حرف دال؟</p><div role="group" aria-labelledby="q-دال" data-cardquiz="دال"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ش</span> حرف شين</h4>
+<p class="braille" role="img" aria-label="رمز حرف شين ببرايل، نقاطه ١-٤-٦">⠩</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot off">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٤-٦</strong></p><p>كلمة تبدأ به: <strong>شمس</strong></p>
+<button type="button" data-say="حرف شين. نقاطه ١-٤-٦. كلمة تبدأ به شمس.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="شين">أتممت درس شين</button>
+<div class="quiz"><p id="q-شين">تدريب صغير: ما نقاط حرف شين؟</p><div role="group" aria-labelledby="q-شين" data-cardquiz="شين"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ث</span> حرف ثاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف ثاء ببرايل، نقاطه ١-٤-٥-٦">⠹</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot on">١</span><span class="dot on">٤</span><span class="dot off">٢</span><span class="dot on">٥</span><span class="dot off">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>١-٤-٥-٦</strong></p><p>كلمة تبدأ به: <strong>ثعلب</strong></p>
+<button type="button" data-say="حرف ثاء. نقاطه ١-٤-٥-٦. كلمة تبدأ به ثعلب.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ثاء">أتممت درس ثاء</button>
+<div class="quiz"><p id="q-ثاء">تدريب صغير: ما نقاط حرف ثاء؟</p><div role="group" aria-labelledby="q-ثاء" data-cardquiz="ثاء"></div><p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam5"><h3 id="fam5">عائلة الياء ٢-٤</h3><p>أساسها النقطتان ٢ و٤، ثم تزيد النقاط خطوة خطوة.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">ي</span> حرف ياء</h4>
+<p class="braille" role="img" aria-label="رمز حرف ياء ببرايل، نقاطه ٢-٤">⠊</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>٢-٤</strong></p><p>كلمة تبدأ به: <strong>يد</strong></p>
+<button type="button" data-say="حرف ياء. نقاطه ٢-٤. كلمة تبدأ به يد.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ياء">أتممت درس ياء</button>
+<div class="quiz"><p id="q-ياء">تدريب صغير: ما نقاط حرف ياء؟</p><div role="group" aria-labelledby="q-ياء" data-cardquiz="ياء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ج</span> حرف جيم</h4>
+<p class="braille" role="img" aria-label="رمز حرف جيم ببرايل، نقاطه ٢-٤-٥">⠚</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot off">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>٢-٤-٥</strong></p><p>كلمة تبدأ به: <strong>جمل</strong></p>
+<button type="button" data-say="حرف جيم. نقاطه ٢-٤-٥. كلمة تبدأ به جمل.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="جيم">أتممت درس جيم</button>
+<div class="quiz"><p id="q-جيم">تدريب صغير: ما نقاط حرف جيم؟</p><div role="group" aria-labelledby="q-جيم" data-cardquiz="جيم"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">و</span> حرف واو</h4>
+<p class="braille" role="img" aria-label="رمز حرف واو ببرايل، نقاطه ٢-٤-٥-٦">⠺</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot off">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>٢-٤-٥-٦</strong></p><p>كلمة تبدأ به: <strong>وردة</strong></p>
+<button type="button" data-say="حرف واو. نقاطه ٢-٤-٥-٦. كلمة تبدأ به وردة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="واو">أتممت درس واو</button>
+<div class="quiz"><p id="q-واو">تدريب صغير: ما نقاط حرف واو؟</p><div role="group" aria-labelledby="q-واو" data-cardquiz="واو"></div><p class="feedback" aria-live="polite"></p></div></article></div></section><section aria-labelledby="fam6"><h3 id="fam6">عائلة السين ٢-٣-٤</h3><p>أساسها ثلاث نقاط، ثم تزيد النقاط في العمود الثاني.</p><div class="grid"><article class="card"><h4><span aria-hidden="true">س</span> حرف سين</h4>
+<p class="braille" role="img" aria-label="رمز حرف سين ببرايل، نقاطه ٢-٣-٤">⠎</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>٢-٣-٤</strong></p><p>كلمة تبدأ به: <strong>سمكة</strong></p>
+<button type="button" data-say="حرف سين. نقاطه ٢-٣-٤. كلمة تبدأ به سمكة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="سين">أتممت درس سين</button>
+<div class="quiz"><p id="q-سين">تدريب صغير: ما نقاط حرف سين؟</p><div role="group" aria-labelledby="q-سين" data-cardquiz="سين"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ت</span> حرف تاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف تاء ببرايل، نقاطه ٢-٣-٤-٥">⠞</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot off">٦</span></div>
+<p>النقاط: <strong>٢-٣-٤-٥</strong></p><p>كلمة تبدأ به: <strong>تفاح</strong></p>
+<button type="button" data-say="حرف تاء. نقاطه ٢-٣-٤-٥. كلمة تبدأ به تفاح.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="تاء">أتممت درس تاء</button>
+<div class="quiz"><p id="q-تاء">تدريب صغير: ما نقاط حرف تاء؟</p><div role="group" aria-labelledby="q-تاء" data-cardquiz="تاء"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ذ</span> حرف ذال</h4>
+<p class="braille" role="img" aria-label="رمز حرف ذال ببرايل، نقاطه ٢-٣-٤-٦">⠮</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot off">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>٢-٣-٤-٦</strong></p><p>كلمة تبدأ به: <strong>ذئب</strong></p>
+<button type="button" data-say="حرف ذال. نقاطه ٢-٣-٤-٦. كلمة تبدأ به ذئب.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="ذال">أتممت درس ذال</button>
+<div class="quiz"><p id="q-ذال">تدريب صغير: ما نقاط حرف ذال؟</p><div role="group" aria-labelledby="q-ذال" data-cardquiz="ذال"></div><p class="feedback" aria-live="polite"></p></div></article><article class="card"><h4><span aria-hidden="true">ط</span> حرف طاء</h4>
+<p class="braille" role="img" aria-label="رمز حرف طاء ببرايل، نقاطه ٢-٣-٤-٥-٦">⠾</p>
+<div class="cell" dir="ltr" aria-hidden="true"><span class="dot off">١</span><span class="dot on">٤</span><span class="dot on">٢</span><span class="dot on">٥</span><span class="dot on">٣</span><span class="dot on">٦</span></div>
+<p>النقاط: <strong>٢-٣-٤-٥-٦</strong></p><p>كلمة تبدأ به: <strong>طائرة</strong></p>
+<button type="button" data-say="حرف طاء. نقاطه ٢-٣-٤-٥-٦. كلمة تبدأ به طائرة.">اسمع الحرف ونقاطه</button>
+<button type="button" data-lesson="طاء">أتممت درس طاء</button>
+<div class="quiz"><p id="q-طاء">تدريب صغير: ما نقاط حرف طاء؟</p><div role="group" aria-labelledby="q-طاء" data-cardquiz="طاء"></div><p class="feedback" aria-live="polite"></p></div></article></div></section>
+</section>
+
+<section id="lab" aria-labelledby="labh"><h2 id="labh">مختبر برايل</h2>
+<div class="panel"><p>اضغط النقاط لتشغيلها أو إطفائها، دون سحب وإفلات. العمود الأول: ١ و٢ و٣، والعمود الثاني: ٤ و٥ و٦.</p>
+<div class="cell" dir="ltr" id="labCell" role="group" aria-label="خلية برايل التفاعلية"></div>
+<p id="labResult" aria-live="polite">لا نقاط مشغّلة بعد.</p>
+<button type="button" id="labSay">اسمع شرح التركيبة</button>
+<button type="button" id="labClear">مسح كل النقاط</button>
+<h3>كوّن كلمة</h3><p>اختر حرفًا ثم أضفه إلى الكلمة، واسمعها واقرأ رموزها.</p>
+<label for="wordLetter">الحرف</label> <select id="wordLetter"></select>
+<button type="button" id="wordAdd">أضف الحرف إلى الكلمة</button>
+<button type="button" id="wordClear">مسح الكلمة</button>
+<p id="wordOut" aria-live="polite">الكلمة فارغة.</p></div></section>
+
+<section id="training" aria-labelledby="trainh"><h2 id="trainh">التدريبات والألعاب</h2>
+<div class="panel"><label for="mode">نوع التدريب</label>
+<select id="mode">
+<option value="dots">اختيار النقاط الصحيحة للحرف</option>
+<option value="letter">اختيار الحرف بناءً على النقاط</option>
+<option value="listenName">الاستماع إلى اسم الحرف ثم تحديده</option>
+<option value="listenDots">الاستماع إلى أرقام النقاط ثم تحديد الحرف</option>
+<option value="compare">عرض حرفين والمقارنة بينهما</option>
+<option value="missing">اكتشاف النقطة الناقصة</option>
+<option value="extra">اكتشاف النقطة الزائدة</option>
+<option value="build">تكوين الحرف في مختبر برايل</option>
+<option value="random">اختبار عشوائي من الحروف</option>
+<option value="family">اختبار شامل للعائلات</option>
+</select>
+<button type="button" id="newQ">سؤال جديد</button>
+<p id="question" aria-live="polite">اضغط «سؤال جديد» للبدء.</p>
+<div id="options" role="group" aria-label="خيارات الإجابة"></div>
+<p><button type="button" id="hint" class="hidden">أريد تلميحًا</button></p>
+<p class="feedback" id="trainFb" aria-live="polite"></p></div></section>
+
+<section id="progress" aria-labelledby="progh"><h2 id="progh">تقدمي وإنجازاتي</h2>
+<div class="panel" id="progressOut" aria-live="polite"></div>
+<button type="button" id="exportBtn">تصدير تقرير التقدم</button>
+<p>النجوم لإتمام الدروس والإجابات الصحيحة، وشارات إتقان لكل عائلة تُتقن حروفها كلها.</p></div></section>
+
+<section id="family" aria-labelledby="familyh"><h2 id="familyh">دليل الأسرة</h2>
+<div class="panel">
+<h3>ما برايل؟</h3><p>طريقة قراءة وكتابة باللمس: كل حرف تركيبة من ست نقاط بارزة في خلية واحدة، عمودان في كل منهما ثلاث نقاط.</p>
+<h3>علّم طفلك</h3><ol>
+<li>ابدأ بخلية كبيرة ملموسة أو كرات صغيرة على لوح، وعرّف طفلك أماكن النقاط الست بأصابعه.</li>
+<li>علّم حرفًا واحدًا في الجلسة: اسمه، نقاطه، كلمة تبدأ به، ثم دعه يبنيه بنفسه في المختبر وعلى الأداة اللمسية.</li>
+<li>اربط الحرف بعائلته: ما النقاط المشتركة؟ وما النقطة المضافة؟</li>
+<li>عند الخطأ اشرح بهدوء الفرق في النقاط، وأعطه فرصة أخرى دون عقاب أو استعجال.</li>
+<li>راجع الحروف التي تحتاج مراجعة في قسم «تقدمي وإنجازاتي»، وكافئ الاستمرار لا السرعة.</li></ol>
+<h3>أنشطة منزلية</h3><ul>
+<li>ابحثا معًا عن حرف اليوم على علب وأبواب مكتوبة ببرايل إن وجدت.</li>
+<li>اصنع خلية من ستة أغطية قوارير على قطعة كرتون وبدّل النقاط.</li>
+<li>لعبة «النقطة الناقصة»: ابنِ حرفًا ناقصًا ودع طفلك يكمله.</li></ul>
+<h3>تقييم التقدم</h3><p>انظر إلى الحروف المتقنة والتي تحتاج مراجعة وعدد المحاولات في لوحة التقدم، وصدّر التقرير لمشاركته مع المعلم.</p>
+</div></section>
+
+<section id="guide" aria-labelledby="guideh"><h2 id="guideh">دليل برايل</h2>
+<div class="panel"><p>جدول الحروف الثمانية والعشرين وتركيباتها، متحقق منها ب<a href="https://braille.mada.org.qa/braille-module-1-reference/?lang=en">جدول برايل العربي الموحد من مركز مدى</a>.</p>
+<div id="guideTable"></div>
+<p>بنية جاهزة للتوسع لاحقًا بعد مراجعة علمية: الهمزة وأشكال الألف، التاء المربوطة، الألف المقصورة، الحركات والتنوين والشدة والسكون، علامات الترقيم، الأرقام وعلامة العدد، الكلمات والجمل.</p></div></section>
+
+<section aria-labelledby="abouth"><h2 id="abouth">عن المشروع</h2>
+<div class="panel"><p>«حروف برايل بالعائلات البنائية» منصة عربية لتعليم برايل للأطفال المكفوفين وأسرهم ومعلميهم، بالتعليم المنهجي والتعلم السمعي والتفاعل مع النقاط الست ومشاركة الأسرة وقياس التقدم.</p>
+<p>تطوير أحمد سهلي. للتواصل واتساب: <a href="https://wa.me/966554407186">+966554407186</a></p>
+<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdIQ_Jnx8QiphD8xvTOTNw4tGaKHPEUYI3uh0-L4YmeXICXsA/viewform" target="_blank" rel="noopener" aria-label="إرسال بلاغ عن خطأ علمي أو تقني أو اقتراح، يفتح نموذجًا في نافذة جديدة">بلاغ أو اقتراح</a></p></div></section>
+</main>
+<footer><p>أحسنت! تذكّر: النقاط ١ و٢ و٣ في العمود الأول، و٤ و٥ و٦ في العمود الثاني. الإصدار ٢٫٠</p></footer>
 <script>
-let stars=0; const solved=new Set();
-function tone(ok){try{const C=new (window.AudioContext||window.webkitAudioContext)();const o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.36);}catch(e){}}
-document.querySelectorAll('.listen').forEach(b=>b.addEventListener('click',()=>{
- tone(true);
- if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='ar-SA';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ar'));if(v)u.voice=v;speechSynthesis.speak(u);}
-}));
-document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
- const fb=b.closest('.quiz').querySelector('.feedback'); const ok=b.dataset.correct==='1'; tone(ok);
- if(ok){fb.textContent='🎉 أحسنت! إجابة صحيحة.'; if(!solved.has(b.dataset.letter)){solved.add(b.dataset.letter);stars++;document.getElementById('score').textContent='نجومي: '+stars.toLocaleString('ar-EG')+' ⭐';}}
- else fb.textContent='حاول مرة أخرى، أنت قريب!';
-}));
+const DATA={"families": [{"name": "عائلة النقطة الأولى", "desc": "نبدأ بنقطة واحدة، ثم تزيد النقاط خطوة خطوة."}, {"name": "عائلة الباء ١-٢", "desc": "أساسها النقطتان ١ و٢، ونضيف نقطة من العمود الثاني."}, {"name": "عائلة الكاف ١-٣", "desc": "أساسها النقطتان ١ و٣، وكل حرف يزيد نقطة أو نقطتين."}, {"name": "عائلة اللام ١-٢-٣", "desc": "أساسها ثلاث نقاط، ثم تزيد النقاط في العمود الثاني."}, {"name": "عائلة النقطة الأولى والعمود الثاني", "desc": "تبدأ كلها بالنقطة ١، وبقية نقاطها في العمود الثاني. الثاء هي الحاء مع إضافة النقطة ٤، والدال والشين فرعان من الأساس نفسه."}, {"name": "عائلة الياء ٢-٤", "desc": "أساسها النقطتان ٢ و٤، ثم تزيد النقاط خطوة خطوة."}, {"name": "عائلة السين ٢-٣-٤", "desc": "أساسها ثلاث نقاط، ثم تزيد النقاط في العمود الثاني."}], "letters": [{"name": "ألف", "ch": "ا", "dots": [1], "word": "أسد", "fam": 0, "braille": "⠁"}, {"name": "باء", "ch": "ب", "dots": [1, 2], "word": "باب", "fam": 0, "braille": "⠃"}, {"name": "فاء", "ch": "ف", "dots": [1, 2, 4], "word": "فراشة", "fam": 1, "braille": "⠋"}, {"name": "هاء", "ch": "ه", "dots": [1, 2, 5], "word": "هلال", "fam": 1, "braille": "⠓"}, {"name": "غين", "ch": "غ", "dots": [1, 2, 6], "word": "غيمة", "fam": 1, "braille": "⠣"}, {"name": "ضاد", "ch": "ض", "dots": [1, 2, 4, 6], "word": "ضفدع", "fam": 1, "braille": "⠫"}, {"name": "كاف", "ch": "ك", "dots": [1, 3], "word": "كتاب", "fam": 2, "braille": "⠅"}, {"name": "ميم", "ch": "م", "dots": [1, 3, 4], "word": "مدرسة", "fam": 2, "braille": "⠍"}, {"name": "نون", "ch": "ن", "dots": [1, 3, 4, 5], "word": "نمر", "fam": 2, "braille": "⠝"}, {"name": "خاء", "ch": "خ", "dots": [1, 3, 4, 6], "word": "خبز", "fam": 2, "braille": "⠭"}, {"name": "زاي", "ch": "ز", "dots": [1, 3, 5, 6], "word": "زرافة", "fam": 2, "braille": "⠵"}, {"name": "لام", "ch": "ل", "dots": [1, 2, 3], "word": "ليمون", "fam": 3, "braille": "⠇"}, {"name": "راء", "ch": "ر", "dots": [1, 2, 3, 5], "word": "رمان", "fam": 3, "braille": "⠗"}, {"name": "قاف", "ch": "ق", "dots": [1, 2, 3, 4, 5], "word": "قمر", "fam": 3, "braille": "⠟"}, {"name": "عين", "ch": "ع", "dots": [1, 2, 3, 5, 6], "word": "عنب", "fam": 3, "braille": "⠷"}, {"name": "صاد", "ch": "ص", "dots": [1, 2, 3, 4, 6], "word": "صقر", "fam": 3, "braille": "⠯"}, {"name": "ظاء", "ch": "ظ", "dots": [1, 2, 3, 4, 5, 6], "word": "ظبي", "fam": 3, "braille": "⠿"}, {"name": "حاء", "ch": "ح", "dots": [1, 5, 6], "word": "حصان", "fam": 4, "braille": "⠱"}, {"name": "دال", "ch": "د", "dots": [1, 4, 5], "word": "دجاجة", "fam": 4, "braille": "⠙"}, {"name": "شين", "ch": "ش", "dots": [1, 4, 6], "word": "شمس", "fam": 4, "braille": "⠩"}, {"name": "ثاء", "ch": "ث", "dots": [1, 4, 5, 6], "word": "ثعلب", "fam": 4, "braille": "⠹"}, {"name": "ياء", "ch": "ي", "dots": [2, 4], "word": "يد", "fam": 5, "braille": "⠊"}, {"name": "جيم", "ch": "ج", "dots": [2, 4, 5], "word": "جمل", "fam": 5, "braille": "⠚"}, {"name": "واو", "ch": "و", "dots": [2, 4, 5, 6], "word": "وردة", "fam": 5, "braille": "⠺"}, {"name": "سين", "ch": "س", "dots": [2, 3, 4], "word": "سمكة", "fam": 6, "braille": "⠎"}, {"name": "تاء", "ch": "ت", "dots": [2, 3, 4, 5], "word": "تفاح", "fam": 6, "braille": "⠞"}, {"name": "ذال", "ch": "ذ", "dots": [2, 3, 4, 6], "word": "ذئب", "fam": 6, "braille": "⠮"}, {"name": "طاء", "ch": "ط", "dots": [2, 3, 4, 5, 6], "word": "طائرة", "fam": 6, "braille": "⠾"}]};
+const AR="٠١٢٣٤٥٦٧٨٩",ar=n=>String(n).split("").map(c=>AR[+c]||c).join(""),dots=d=>d.map(ar).join("-");
+const POS={1:"أعلى العمود الأول",2:"وسط العمود الأول",3:"أسفل العمود الأول",4:"أعلى العمود الثاني",5:"وسط العمود الثاني",6:"أسفل العمود الثاني"};
+let lastSay="";
+function say(t){lastSay=t;if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=parseFloat(document.getElementById("rate").value);const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ar"));if(v)u.voice=v;speechSynthesis.speak(u);}
+document.getElementById("stopSound").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();};
+document.getElementById("replaySound").onclick=()=>{if(lastSay)say(lastSay);};
+document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
+/* profiles & progress */
+const KEY="braille-families-v2";
+let store;try{store=JSON.parse(localStorage.getItem(KEY))||null}catch(e){store=null}
+if(!store||!store.profiles||!store.profiles.length)store={profiles:[{id:Date.now(),name:"طفلي",stars:0,mastered:[],review:[],lessons:[],attempts:0,correct:0,last:""}],current:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const prof=()=>store.profiles[store.current];
+function renderProfiles(){const s=document.getElementById("profileSel");s.innerHTML="";store.profiles.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p.name;s.appendChild(o)});s.value=store.current;}
+document.getElementById("profileSel").onchange=e=>{store.current=+e.target.value;save();renderProgress();};
+document.getElementById("addProfile").onclick=()=>{const n=document.getElementById("newName").value.trim();if(!n)return;store.profiles.push({id:Date.now(),name:n,stars:0,mastered:[],review:[],lessons:[],attempts:0,correct:0,last:""});store.current=store.profiles.length-1;document.getElementById("newName").value="";save();renderProfiles();renderProgress();};
+function badges(p){return DATA.families.map((f,i)=>{const ls=DATA.letters.filter(l=>l.fam===i);return ls.every(l=>p.mastered.includes(l.name))?"شارة إتقان "+f.name:null}).filter(Boolean)}
+function renderProgress(){const p=prof();document.getElementById("score").textContent="نجومي: "+ar(p.stars);
+ const lvl=p.mastered.length>=20?"الخامس: التطبيق":p.mastered.length>=12?"الرابع: التدريب":p.mastered.length>=6?"الثالث: العائلات البنائية":p.mastered.length>=1?"الثاني: الحروف الأساسية":"الأول: اكتشاف خلية برايل";
+ document.getElementById("progressOut").innerHTML="<p>الطفل: <strong></strong></p><p>المستوى: "+lvl+"</p><p>النجوم: "+ar(p.stars)+"</p><p>الحروف المتقنة ("+ar(p.mastered.length)+" من ٢٨): "+(p.mastered.join("، ")||"لا شيء بعد")+"</p><p>تحتاج مراجعة: "+(p.review.join("، ")||"لا شيء")+"</p><p>الإجابات الصحيحة: "+ar(p.correct)+" من "+ar(p.attempts)+" محاولة</p><p>الدروس المتمة: "+ar(p.lessons.length)+"</p><p>الشارات: "+(badges(p).join("، ")||"لا شارات بعد")+"</p><p>آخر نشاط: "+(p.last||"—")+"</p>";
+ document.querySelector("#progressOut strong").textContent=p.name;}
+document.getElementById("exportBtn").onclick=()=>{const p=prof();const t="تقرير تقدم "+p.name+"\nالنجوم: "+p.stars+"\nالحروف المتقنة: "+p.mastered.join("، ")+"\nتحتاج مراجعة: "+p.review.join("، ")+"\nالصحيحة: "+p.correct+" من "+p.attempts+"\nالشارات: "+badges(p).join("، ")+"\nآخر نشاط: "+p.last;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="تقرير-تقدم-برايل.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+function record(letter,ok,lesson){const p=prof();p.attempts++;p.last=new Date().toLocaleDateString("ar-SA");
+ if(ok){p.correct++;if(!p.mastered.includes(letter)){p.mastered.push(letter);p.stars++;}p.review=p.review.filter(x=>x!==letter);}
+ else if(!p.review.includes(letter))p.review.push(letter);
+ if(lesson&&!p.lessons.includes(letter)){p.lessons.push(letter);p.stars++;}
+ save();renderProgress();}
+document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>{record(b.dataset.lesson,true,true);say("أحسنت! أتممت درس حرف "+b.dataset.lesson);});
+/* card quizzes */
+const rnd=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>a.sort(()=>Math.random()-.5);
+document.querySelectorAll("[data-cardquiz]").forEach(box=>{const L=DATA.letters.find(l=>l.name===box.dataset.cardquiz);
+ const opts=shuffle([L,...shuffle(DATA.letters.filter(x=>x!==L)).slice(0,2)]);
+ opts.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=dots(o.dots);b.setAttribute("aria-label","النقاط "+dots(o.dots));
+ b.onclick=()=>{const fb=box.parentElement.querySelector(".feedback");const ok=o===L;record(L.name,ok);
+  fb.textContent=ok?"أحسنت! إجابة صحيحة، نقاط "+L.name+" هي "+dots(L.dots)+".":"قريب! نقاط "+L.name+" هي "+dots(L.dots)+". حاول مرة أخرى.";
+  say(fb.textContent);};box.appendChild(b);});});
+/* lab */
+const lab=new Set();const labCell=document.getElementById("labCell");
+[1,4,2,5,3,6].forEach(n=>{const b=document.createElement("button");b.type="button";b.className="labdot";b.dataset.n=n;
+ b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، مطفأة");b.textContent=ar(n);
+ b.onclick=()=>{lab.has(n)?lab.delete(n):lab.add(n);const on=lab.has(n);b.setAttribute("aria-pressed",on);
+  b.setAttribute("aria-label","النقطة "+ar(n)+"، "+POS[n]+"، "+(on?"مشغّلة":"مطفأة"));labUpdate();say("النقطة "+ar(n)+" "+(on?"مشغّلة":"مطفأة"));};
+ labCell.appendChild(b);});
+function labLetter(){const d=[...lab].sort((a,b)=>a-b);return DATA.letters.find(l=>l.dots.join()===d.join())}
+function labUpdate(){const d=[...lab].sort((a,b)=>a-b);const L=labLetter();
+ document.getElementById("labResult").textContent=!d.length?"لا نقاط مشغّلة بعد.":L?("النقاط "+dots(d)+" تكوّن حرف "+L.name+" "+L.braille+"، كلمة تبدأ به: "+L.word+"."):("النقاط "+dots(d)+" لا تكوّن حرفًا من الحروف الثمانية والعشرين؛ جرّب إضافة نقطة أو حذفها.");}
+document.getElementById("labClear").onclick=()=>{lab.clear();labCell.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","النقطة "+ar(b.dataset.n)+"، "+POS[b.dataset.n]+"، مطفأة")});labUpdate();};
+document.getElementById("labSay").onclick=()=>say(document.getElementById("labResult").textContent);
+/* word builder */
+const wl=document.getElementById("wordLetter");DATA.letters.forEach(l=>{const o=document.createElement("option");o.value=l.name;o.textContent="حرف "+l.name;wl.appendChild(o)});
+let word=[];
+function wordUpdate(){document.getElementById("wordOut").textContent=word.length?("الكلمة: "+word.map(l=>l.ch).join("")+"، رموزها: "+word.map(l=>l.braille).join(" ")+"، حروفها: "+word.map(l=>l.name).join("، ")):"الكلمة فارغة.";}
+document.getElementById("wordAdd").onclick=()=>{word.push(DATA.letters.find(l=>l.name===wl.value));wordUpdate();say(document.getElementById("wordOut").textContent);};
+document.getElementById("wordClear").onclick=()=>{word=[];wordUpdate();};
+/* training */
+let cur=null;
+function options(list,correct,label,explain){const box=document.getElementById("options");box.innerHTML="";
+ shuffle([...list]).forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=label(o);
+  b.onclick=()=>{const ok=o===correct;record(cur.name,ok);const fb=document.getElementById("trainFb");
+   fb.textContent=ok?("أحسنت! "+explain):("قريب! "+explain+" حاول مرة أخرى، ولا بأس بكثرة المحاولات.");
+   say(fb.textContent);document.getElementById("hint").classList.toggle("hidden",ok);};
+  box.appendChild(b);});}
+function newQuestion(){const mode=document.getElementById("mode").value;const L=rnd(DATA.letters);cur=L;
+ const q=document.getElementById("question"),fb=document.getElementById("trainFb");fb.textContent="";document.getElementById("hint").classList.add("hidden");
+ const others=shuffle(DATA.letters.filter(x=>x!==L)).slice(0,2);
+ if(mode==="dots"){q.textContent="ما نقاط حرف "+L.name+"؟";options([L,...others],L,o=>dots(o.dots),"نقاط "+L.name+" هي "+dots(L.dots)+".");}
+ else if(mode==="letter"||mode==="listenDots"){q.textContent="النقاط "+dots(L.dots)+" تكوّن أي حرف؟";if(mode==="listenDots")say("النقاط "+dots(L.dots));options([L,...others],L,o=>"حرف "+o.name,"النقاط "+dots(L.dots)+" هي حرف "+L.name+".");}
+ else if(mode==="listenName"){q.textContent="استمع ثم اختر الحرف.";say("حرف "+L.name);options([L,...others],L,o=>"حرف "+o.name+"، نقاطه "+dots(o.dots),"الحرف هو "+L.name+" ونقاطه "+dots(L.dots)+".");}
+ else if(mode==="compare"){const o=rnd(DATA.letters.filter(x=>x!==L));const more=L.dots.length>=o.dots.length?L:o;cur=more;
+  q.textContent="قارن: "+L.name+" نقاطه "+dots(L.dots)+"، و"+o.name+" نقاطه "+dots(o.dots)+". أيهما نقاطه أكثر؟";
+  options([L,o],more,x=>"حرف "+x.name,more.name+" نقاطه أكثر: "+dots(more.dots)+".");}
+ else if(mode==="missing"||mode==="extra"){const base=L.dots;let shown;
+  if(mode==="missing"&&base.length>1){const drop=rnd(base);shown=base.filter(d=>d!==drop);
+   q.textContent="حرف "+L.name+" نقاطه "+dots(base)+"، لكن المعروض "+dots(shown)+". ما النقطة الناقصة؟";
+   options([drop,...shuffle([1,2,3,4,5,6].filter(d=>d!==drop)).slice(0,2)],drop,d=>"النقطة "+ar(d),"النقطة الناقصة هي "+ar(drop)+"، "+POS[drop]+".");}
+  else{const add=rnd([1,2,3,4,5,6].filter(d=>!base.includes(d)))||1;shown=[...base,add].sort((a,b)=>a-b);
+   q.textContent="حرف "+L.name+" نقاطه "+dots(base)+"، لكن المعروض "+dots(shown)+". ما النقطة الزائدة؟";
+   options([add,...shuffle(base).slice(0,2)],add,d=>"النقطة "+ar(d),"النقطة الزائدة هي "+ar(add)+"، "+POS[add]+".");}}
+ else if(mode==="build"){q.textContent="كوّن حرف "+L.name+" في مختبر برايل أعلاه، ثم اضغط زر التحقق.";
+  const box=document.getElementById("options");box.innerHTML="";const b=document.createElement("button");b.type="button";b.textContent="تحقق من تركيبتي في المختبر";
+  b.onclick=()=>{const ok=labLetter()===L;record(L.name,ok);fb.textContent=ok?("أحسنت! كوّنت حرف "+L.name+" بنقاطه "+dots(L.dots)+"."):("ليس بعد. نقاط "+L.name+" هي "+dots(L.dots)+"؛ عدّل النقاط في المختبر وحاول مرة أخرى.");say(fb.textContent);};
+  box.appendChild(b);document.getElementById("lab").scrollIntoView&&document.getElementById("lab").scrollIntoView();}
+ else if(mode==="family"){const fam=DATA.families[L.fam];q.textContent="حرف "+L.name+" ينتمي إلى أي عائلة؟";
+  options([fam,...shuffle(DATA.families.filter(f=>f!==fam)).slice(0,2)],fam,f=>f.name,L.name+" من "+fam.name+" لأن نقاطه "+dots(L.dots)+".");}
+ else{q.textContent="ما نقاط حرف "+L.name+"؟";options([L,...others],L,o=>dots(o.dots),"نقاط "+L.name+" هي "+dots(L.dots)+".");}
+ document.getElementById("hint").onclick=()=>{say("تلميح: كلمة تبدأ بالحرف: "+cur.word+"، وعائلته: "+DATA.families[cur.fam].name);fb.textContent="تلميح: كلمة تبدأ به: "+cur.word+".";};}
+document.getElementById("newQ").onclick=newQuestion;
+/* guide table */
+document.getElementById("guideTable").innerHTML="<ul>"+DATA.letters.map(l=>"<li>حرف "+l.name+" ("+l.ch+") "+l.braille+" — النقاط "+dots(l.dots)+" — "+DATA.families[l.fam].name+"</li>").join("")+"</ul>";
+renderProfiles();renderProgress();labUpdate();wordUpdate();
+/* PWA */
+let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;document.getElementById("install").classList.remove("hidden");});
+document.getElementById("install").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;document.getElementById("install").classList.add("hidden");}};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script><script>
 (function(){try{if(["ahmadsa77.github.io","itlalat.com","www.itlalat.com"].indexOf(location.hostname)>-1){fetch("https://braille-letters-counter.ahmad-sahly7007.workers.dev/hit",{method:"POST",keepalive:true}).catch(function(){});}}catch(e){}})();
 </script></body></html>
